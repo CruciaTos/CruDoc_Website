@@ -12,7 +12,11 @@ export default function Nav({ sp, onPick, onEarlyAccess }) {
 
   return (
     <nav>
-      <a className="logo" href="#top">CruDoc</a>
+      <a className="logo" href="/">CruDoc</a>
+      <div className="links">
+        <a href="/features">Features</a>
+        {Object.entries(SPECIALITIES).map(([k, d]) => <a key={k} href={'/for/' + k}>{d.full}</a>)}
+      </div>
       <div className="nr">
         <div className={'dd' + (open ? ' open' : '')}>
           <button type="button" aria-haspopup="true" onClick={(e) => { e.stopPropagation(); setOpen((o) => !o) }}>
