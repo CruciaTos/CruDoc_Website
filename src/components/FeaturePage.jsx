@@ -15,7 +15,7 @@ export default function FeaturePage({ slug, sp, onEarlyAccess }) {
     )
   }
   return (
-    <>
+    <div className="fdark">
       <header className="hero fpage">
         <div>
           <a className="back" href="/features">← All features</a>
@@ -35,6 +35,6 @@ export default function FeaturePage({ slug, sp, onEarlyAccess }) {
           ))}
         </ul>
       </section>
-    </>
+    </div>
   )
 }

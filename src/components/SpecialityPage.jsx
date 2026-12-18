@@ -5,7 +5,7 @@ export default function SpecialityPage({ slug, onEarlyAccess }) {
   const s = SPECIALITIES[slug]
   if (!s) return <header className="hero"><div><h1 className="sub">That page doesn’t exist.</h1><a className="btn" href="/">Back to home</a></div></header>
   return (
-    <>
+    <div className="fdark">
       <header className="hero fpage">
         <div>
           <a className="back" href="/">← Home</a>
@@ -23,6 +23,6 @@ export default function SpecialityPage({ slug, onEarlyAccess }) {
           {FEATURES.map((x) => <li key={x.slug}><a href={'/features/' + x.slug}><em>{x.tag}</em><span>{x.title}</span></a></li>)}
         </ul>
       </section>
-    </>
+    </div>
   )
 }

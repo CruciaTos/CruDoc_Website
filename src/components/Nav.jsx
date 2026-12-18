@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
-import { SPECIALITIES } from '../data.js'
+import { FEATURES, SPECIALITIES } from '../data.js'
 
 export default function Nav({ sp, onPick, onEarlyAccess }) {
   const [open, setOpen] = useState(false)
+  const [fopen, setFopen] = useState(false)
 
   useEffect(() => {
-    const close = () => setOpen(false)
+    const close = () => { setOpen(false); setFopen(false) }
     document.addEventListener('click', close)
     return () => document.removeEventListener('click', close)
   }, [])
@@ -14,7 +15,28 @@ export default function Nav({ sp, onPick, onEarlyAccess }) {
     <nav>
       <a className="logo" href="/">CruDoc</a>
       <div className="links">
-        <a href="/features">Features</a>
+        <div className={'fdd' + (fopen ? ' open' : '')} onMouseLeave={() => setFopen(false)}>
+          <button type="button" aria-haspopup="true" aria-expanded={fopen} onMouseEnter={() => setFopen(true)} onClick={(e) => { e.stopPropagation(); setOpen(false); setFopen((o) => !o) }}>
+            Features <span aria-hidden="true">▾</span>
+          </button>
+          <div className="fddm">
+            <div className="mega">
+              <div className="mega-h">
+                <span>Features</span>
+                <a href="/features">All features →</a>
+              </div>
+              <div className="mega-g">
+                {FEATURES.map((f, i) => (
+                  <a key={f.slug} href={'/features/' + f.slug}>
+                    <b>{String(i + 1).padStart(2, '0')}</b>
+                    <strong>{f.tag}</strong>
+                    <em>{f.title}</em>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
         {Object.entries(SPECIALITIES).map(([k, d]) => <a key={k} href={'/for/' + k}>{d.full}</a>)}
       </div>
       <div className="nr">

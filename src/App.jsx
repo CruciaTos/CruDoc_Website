@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
-import Features from './components/Features.jsx'
 import SpecialityPage from './components/SpecialityPage.jsx'
 import FeaturesIndex from './components/FeaturesIndex.jsx'
 import FeaturePage from './components/FeaturePage.jsx'
@@ -51,7 +50,7 @@ export default function App() {
   let page = null
   let m
   if ((m = path.match(/^\/features\/([\w-]+)$/))) page = <FeaturePage slug={m[1]} sp={sp} onEarlyAccess={openModal} />
-  else if (path === '/features') page = <FeaturesIndex />
+  else if (path === '/features') page = <FeaturesIndex sp={sp} onPick={setSp} onEarlyAccess={openModal} />
   else if ((m = path.match(/^\/for\/([\w-]+)$/))) page = <SpecialityPage slug={m[1]} onEarlyAccess={openModal} />
   else if (path !== '/') page = <FeaturePage slug="" />
 
@@ -63,7 +62,7 @@ export default function App() {
       {page ? page : (
         <>
           <Hero sp={sp} onPick={setSp} onEarlyAccess={openModal} />
-          <Features />
+          <FeaturesIndex home sp={sp} onPick={setSp} onEarlyAccess={openModal} />
 
           <section className="ux">
             <h2>Made so simple, no training needed.</h2>
