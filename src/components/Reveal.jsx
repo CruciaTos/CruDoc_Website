@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
+import { useReady } from '../motion.js'
 
-export default function Reveal({ as: Tag = 'div', children }) {
+// Fades and lifts its content into place when scrolled into view. `kind="clip"` wipes it in instead.
+export default function Reveal({ as: Tag = 'div', delay = 0, kind = '', className = '', style, children, ...rest }) {
   const ref = useRef(null)
-  const [shown, setShown] = useState(false)
+  const [seen, setSeen] = useState(false)
+  const ready = useReady()
 
   useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setShown(true); io.disconnect() }
-    }, { threshold: 0.2 })
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.15 })
     io.observe(ref.current)
     return () => io.disconnect()
   }, [])
 
-  return <Tag ref={ref} className={'in' + (shown ? ' show' : '')}>{children}</Tag>
+  return (
+    <Tag ref={ref} className={'rv ' + kind + ' ' + className + (seen && ready ? ' in' : '')} style={{ '--d': delay + 's', ...style }} {...rest}>
+      {children}
+    </Tag>
+  )
 }

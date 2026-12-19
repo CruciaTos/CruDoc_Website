@@ -32,28 +32,28 @@ export default function EarlyAccessModal({ onClose }) {
     } catch { /* fall through to mailto */ }
     setBusy(false)
     if (ok) {
-      setMsg({ text: 'You’re on the list. We’ll be in touch before launch.', kind: 'ok' })
+      setMsg({ text: 'Thanks. Our team will be in touch shortly.', kind: 'ok' })
       setValue('')
       return
     }
     setMsg({ text: 'Almost done: send the email that just opened to confirm your request.', kind: 'ok' })
-    location.href = 'mailto:hello@crudoc.com?subject=' + encodeURIComponent('CruDoc early access') +
-      '&body=' + encodeURIComponent('Please add me to the CruDoc early access list: ' + v)
+    location.href = 'mailto:hello@crudoc.com?subject=' + encodeURIComponent('CruDoc enquiry') +
+      '&body=' + encodeURIComponent('Please add me to the CruDoc enquiry list: ' + v)
   }
 
   return (
     <div className="modal" role="dialog" aria-modal="true" aria-labelledby="eat" onClick={(e) => { if (e.target === e.currentTarget) onClose() }}>
       <div className="sheet">
         <button className="x" type="button" aria-label="Close" onClick={onClose}>×</button>
-        <h3 id="eat">Get early access to CruDoc</h3>
-        <p>Enter your Gmail address and we’ll contact you before the December launch.</p>
+        <h3 id="eat">Get started with CruDoc</h3>
+        <p>Enter your Gmail address and our team will get in touch.</p>
         <input
           ref={input} type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck="false"
           placeholder="yourname@gmail.com" aria-label="Gmail address" value={value}
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') submit() }}
         />
-        <button className="btn" type="button" disabled={busy} onClick={submit}>Request access</button>
+        <button className="btn" type="button" disabled={busy} onClick={submit}>Get started</button>
         <div className={'msg ' + msg.kind} role="status" aria-live="polite">{msg.text}</div>
       </div>
     </div>
