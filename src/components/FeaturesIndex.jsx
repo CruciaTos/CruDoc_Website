@@ -3,12 +3,17 @@ import { FEATURES } from '../data.js'
 import Device from './Device.jsx'
 import Picker from './Picker.jsx'
 import Features from './Features.jsx'
+import AnimatedList from './AnimatedList.jsx'
+import { HugeiconsIcon } from '@hugeicons/react'
+import { Calendar01Icon, WhatsappIcon, Invoice01Icon, Notification01Icon, AiChat01Icon, Mic01Icon } from '@hugeicons/core-free-icons'
 
 const DELAY = 5000
+const ICONS = { appointments: Calendar01Icon, whatsapp: WhatsappIcon, billing: Invoice01Icon, reminders: Notification01Icon, 'ai-receptionist': AiChat01Icon, voice: Mic01Icon }
+const LIST = FEATURES.map((x) => ({ id: x.slug, icon: <HugeiconsIcon icon={ICONS[x.slug]} size={18} strokeWidth={1.8} />, title: x.tag, description: x.text }))
 
 export default function FeaturesIndex({ sp, onPick, onEarlyAccess, home }) {
   const [i, setI] = useState(0)
-  const [auto, setAuto] = useState(true)
+  const [auto, setAuto] = useState(false)
   const f = FEATURES[i]
 
   useEffect(() => {
@@ -30,22 +35,8 @@ export default function FeaturesIndex({ sp, onPick, onEarlyAccess, home }) {
           <p className="eyebrow">Features</p>
           <h2 className="sub">See CruDoc at work.</h2>
           <Picker label="Show me" sp={sp} onPick={onPick} />
-          <div className="xp-tabs" role="tablist" aria-label="Features" onKeyDown={onKey}>
-            {FEATURES.map((x, n) => (
-              <button
-                key={x.slug}
-                role="tab"
-                aria-selected={i === n}
-                tabIndex={i === n ? 0 : -1}
-                className={i === n ? 'on' : ''}
-                onMouseEnter={() => pick(n)}
-                onClick={() => pick(n)}
-              >
-                <b>{String(n + 1).padStart(2, '0')}</b>
-                <span>{x.tag}</span>
-                {i === n && auto && <i key={'p' + n} className="bar" style={{ animationDuration: DELAY + 'ms' }} />}
-              </button>
-            ))}
+          <div style={{ marginTop: 28 }}>
+            <AnimatedList items={LIST} initialSelectedIndex={i} onItemSelect={(_, n) => pick(n)} width={380} maxHeight={300} gap={6} radius={12} fadeSize={32} />
           </div>
         </div>
 
