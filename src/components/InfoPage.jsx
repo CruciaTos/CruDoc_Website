@@ -30,7 +30,7 @@ export default function InfoPage({ slug, onEarlyAccess }) {
         </div>
         <ul className="sf-g">
           {p.cards.map(([t, x], n) => (
-            <Reveal as="li" key={t} delay={n * 0.07}>
+            <Reveal as="li" kind="right" key={t} delay={n * 0.07}>
               <div className="sf-c"><h3>{t}</h3><p>{slug === 'contact' ? <a className="lm" href={'mailto:' + x}>{x}</a> : x}</p></div>
             </Reveal>
           ))}

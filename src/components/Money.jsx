@@ -18,7 +18,7 @@ export default function Money() {
         </div>
         <ul className="mn-g">
           {CARDS.map(([k, t, p, href], n) => (
-            <Reveal as="li" key={k} delay={n * 0.07}>
+            <Reveal as="li" kind="right" key={k} delay={n * 0.07}>
               <a className="mn-c" href={href}>
                 <p className="pk-k">{k}</p>
                 <h3>{t}</h3>

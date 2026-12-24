@@ -53,7 +53,7 @@ export default function FeaturesIndex({ home }) {
         <ul className="fx-list">
           {(home ? HOME_FEATURES.map((s) => FEATURES.find((x) => x.slug === s)) : FEATURES).map((f, n) => (
             <li key={f.slug}>
-              <Reveal>
+              <Reveal kind={n % 2 ? 'right' : 'left'}>
                 <a
                   ref={(el) => { rows.current[n] = el }}
                   className={'fx-row' + (i === n ? ' on' : '')}

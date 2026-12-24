@@ -5,9 +5,9 @@ import Reveal from './Reveal.jsx'
 import Ph from './Ph.jsx'
 
 const TONES = {
-  physio: 'linear-gradient(165deg,#22337a 0%,#0d1226 70%)',
-  homeo: 'linear-gradient(165deg,#1f4a40 0%,#0b1512 70%)',
-  dental: 'linear-gradient(165deg,#43306f 0%,#130e20 70%)',
+  physio: 'linear-gradient(165deg,#1976d2 0%,#061a30 70%)',
+  homeo: 'linear-gradient(165deg,#0f4a85 0%,#061a30 70%)',
+  dental: 'linear-gradient(165deg,#2a2a31 0%,#15151a 70%)',
 }
 
 // Three panels; hovering one opens it up.
@@ -19,7 +19,7 @@ export default function Specialities() {
         <p className="spx-k">Built for</p>
         <Split as="h2" className="spx-h" text={'Made for your\nspeciality.'} />
       </div>
-      <Reveal className="spx-g">
+      <Reveal kind="sides" className="spx-g">
         {Object.entries(SPECIALITIES).map(([k, d], n) => (
           <a
             key={k}

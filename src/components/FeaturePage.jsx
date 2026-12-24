@@ -29,11 +29,11 @@ export default function FeaturePage({ slug, sp, onEarlyAccess }) {
             <a className="back" href="/features">← All features</a>
             <p className="eyebrow">{f.tag}</p>
             <Split as="h1" className="sub" text={f.title} delay={0.05} />
-            <Reveal as="p" className="lead" delay={0.25}>{f.lead}</Reveal>
-            <ul className="pts">{f.points.map((p, n) => <Reveal as="li" key={p} delay={0.35 + n * 0.08}>{p}</Reveal>)}</ul>
+            <Reveal as="p" kind="left" className="lead" delay={0.25}>{f.lead}</Reveal>
+            <ul className="pts">{f.points.map((p, n) => <Reveal as="li" kind="left" key={p} delay={0.35 + n * 0.08}>{p}</Reveal>)}</ul>
             <a className="btn ea" href="#access" onClick={onEarlyAccess}>Get started</a>
           </div>
-          <Reveal kind="clip" delay={0.2}><Device sp={sp} cur={i} /></Reveal>
+          <Reveal kind="right" delay={0.2}><Device sp={sp} cur={i} /></Reveal>
         </header>
 
         <section className="sec fp-how">
@@ -43,7 +43,7 @@ export default function FeaturePage({ slug, sp, onEarlyAccess }) {
           </div>
           <ol className="fp-steps">
             {f.steps.map(([t, d], n) => (
-              <Reveal as="li" key={t} delay={n * 0.09}>
+              <Reveal as="li" kind="right" key={t} delay={n * 0.09}>
                 <div className="fp-step"><em>{String(n + 1).padStart(2, '0')}</em><h3>{t}</h3><p>{d}</p></div>
               </Reveal>
             ))}
@@ -60,7 +60,7 @@ export default function FeaturePage({ slug, sp, onEarlyAccess }) {
           <div className="sec-h"><Split as="h2" text="Common questions." /></div>
           <ul className="fp-q">
             {f.faq.map(([q, a], n) => (
-              <Reveal as="li" key={q} delay={n * 0.08}><details><summary>{q}</summary><p>{a}</p></details></Reveal>
+              <Reveal as="li" kind="right" key={q} delay={n * 0.08}><details><summary>{q}</summary><p>{a}</p></details></Reveal>
             ))}
           </ul>
         </section>
@@ -69,7 +69,7 @@ export default function FeaturePage({ slug, sp, onEarlyAccess }) {
           <div className="sec-h"><Split as="h2" text="Works with" /></div>
           <ul className="mn-g fp-relg">
             {related.map((x, n) => (
-              <Reveal as="li" key={x.slug} delay={n * 0.07}>
+              <Reveal as="li" kind="right" key={x.slug} delay={n * 0.07}>
                 <a className="mn-c" href={'/features/' + x.slug}>
                   <p className="pk-k">{x.tag}</p>
                   <h3>{x.title}</h3>

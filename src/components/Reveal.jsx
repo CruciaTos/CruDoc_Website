@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReady } from '../motion.js'
 
-// Fades and lifts its content into place when scrolled into view. `kind="clip"` wipes it in instead.
+// Fades and lifts its content into place when scrolled into view. `kind="left"`/`"right"` slides it in from that side, `"sides"` slides its children in from both, `"clip"` wipes it in.
 export default function Reveal({ as: Tag = 'div', delay = 0, kind = '', className = '', style, children, ...rest }) {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)

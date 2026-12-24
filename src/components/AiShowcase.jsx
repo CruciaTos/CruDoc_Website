@@ -30,10 +30,10 @@ const ICONS = {
 }
 const Icon = ({ n }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{ICONS[n]}</svg>
 
-function Panel({ it, on, sp }) {
+function Panel({ it, on, past, sp }) {
   const i = it.slug ? FEATURES.findIndex((f) => f.slug === it.slug) : -1
   return (
-    <a className={'ai-panel' + (on ? ' on' : '')} href={it.href || '/features/' + it.slug} tabIndex={on ? 0 : -1} aria-hidden={!on}>
+    <a className={'ai-panel' + (on ? ' on' : past ? ' past' : '')} href={it.href || '/features/' + it.slug} tabIndex={on ? 0 : -1} aria-hidden={!on}>
       <div className="ai-frame">
         <div className="ai-t">
           <span className="ai-pin-l">{it.pill || it.name}</span>
@@ -91,7 +91,7 @@ export default function AiShowcase({ sp }) {
             ))}
           </ul>
           <div className="ai-stage">
-            {ITEMS.map((it, n) => <Panel key={it.name} it={it} on={n === act} sp={sp} />)}
+            {ITEMS.map((it, n) => <Panel key={it.name} it={it} on={n === act} past={n < act} sp={sp} />)}
           </div>
         </div>
       </div>

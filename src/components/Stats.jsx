@@ -36,7 +36,7 @@ export default function Stats() {
       <p className="st-k">At a glance</p>
       <ul className="st-g">
         {STATS.map((s, n) => (
-          <Reveal as="li" key={s.title} delay={n * 0.1}>
+          <Reveal as="li" kind="right" key={s.title} delay={n * 0.1}>
             <div className="st-c">
               <b><Count {...s} /></b>
               <div>

@@ -20,7 +20,7 @@ export default function Safe() {
         </div>
         <ul className="sf-g">
           {ITEMS.map(([t, p], n) => (
-            <Reveal as="li" key={t} delay={n * 0.07}>
+            <Reveal as="li" kind="left" key={t} delay={(ITEMS.length - 1 - n) * 0.07}>
               <div className="sf-c"><h3>{t}</h3><p>{p}</p></div>
             </Reveal>
           ))}
