@@ -14,7 +14,7 @@
 .deep .cd-note { color: var(--g50); }
 
 /* One day: the sky follows the clock. */
-.t-h0 { --bg: #ffeadb; --blue: #1e389e; --shade: 150, 84, 40; } .t-h1 { --bg: #dcecff; --shade: 38, 84, 140; } .t-h2 { --bg: #b9daff; --shade: 28, 78, 140; } .t-h3 { --bg: #ffeec9; --shade: 140, 98, 24; }
+.t-h0 { --bg: #ffeadb; --blue: #1e389e; } .t-h1 { --bg: #dcecff; } .t-h2 { --bg: #b9daff; } .t-h3 { --bg: #ffeec9; }
 .t-h4 { --bg: #16203f; --ink2: #ebeaf2; --blue: #ffe3d0; } .t-h5 { --bg: #0a1640; --ink2: #b9c2dc; }
 .t-h4.eve .u { --s: #162243; --in: #24335a; --sf: #2d3e6b; --l2: #c4cde2; --l3: #a6b3d0; }
 .t-h5.eve .u { --s: #0f1a3a; --in: #1c2a52; --sf: #253668; --l2: #b8c3dc; --l3: #99a8c9; }

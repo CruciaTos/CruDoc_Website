@@ -22,22 +22,14 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
   const near = (i) => {
     for (let d = 0; d < count; d++) { const im = imgs.current[(i + d) % count] || imgs.current[(i - d + count) % count]; if (im) return im }
   }
-  // Draws any position, also between two pictures: the two are added together by weight, so the body stays solid while it turns.
+  // Always shows one whole picture, the closest one. Blending two of them doubles every edge.
   const draw = (p) => {
     pos.current = p
     const x = cv.current?.getContext('2d')
-    const lo = Math.floor(p), t = p - lo
-    const a = near(wrap(lo)), b = near(wrap(lo + 1))
-    if (!a || !x) return
+    const im = near(wrap(Math.round(p)))
+    if (!im || !x) return
     x.clearRect(0, 0, w, h)
-    if (t < 0.01 || a === b) { x.drawImage(a, 0, 0, w, h); return }
-    x.globalAlpha = 1 - t
-    x.drawImage(a, 0, 0, w, h)
-    x.globalCompositeOperation = 'lighter'
-    x.globalAlpha = t
-    x.drawImage(b, 0, 0, w, h)
-    x.globalCompositeOperation = 'source-over'
-    x.globalAlpha = 1
+    x.drawImage(im, 0, 0, w, h)
   }
   // Glides to a picture on every screen refresh and comes to rest exactly on it.
   const glideTo = (p) => {
@@ -99,7 +91,7 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
     let id = 0, last = 0, on = false
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting })
     io.observe(box.current)
-    // Moves a little on every screen refresh, at about seven and a half pictures a second.
+    // About seven and a half pictures a second.
     const loop = (t) => {
       const by = Math.min(t - (last || t), 50) / 130
       last = t

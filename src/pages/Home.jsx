@@ -14,7 +14,7 @@ import { tint, tone } from '../ui/tone.js'
 function Hero() {
   const [sp, setSp] = useState('dental')
   return (
-    <section className={tone('ink')}><div className="hero wrap opens">
+    <section className={tone('ink') + ' hero-c'}><div className="hero wrap opens">
       <h1 className="h1">The calm behind a busy clinic.</h1>
       <div className="hero-b">
         <p className="lead">CruDoc answers the phone, drafts your notes and keeps every patient, payment and follow-up in one place.</p>
