@@ -1,0 +1,34 @@
+/* One flat colour per section. Text, lines, links and buttons read their colours from these variables. */
+.t-mist { --bg: #e3ebfc; }
+.t-sky { --bg: #c9d9ff; }
+.t-aqua { --bg: #c4e6ea; }
+.t-leaf { --bg: #d5e7bd; }
+.t-apricot, .t-h0 { --bg: #ffd9b0; }
+.t-gold, .t-h3 { --bg: #ffe08f; }
+.t-h1 { --bg: #d3e2ff; }
+.t-h2 { --bg: #b9d5ff; }
+.t-paper { --bg: #fff; --sw: #e9effc; --line: #d9e0ea; }
+/* Soft page colours for the speciality pages */
+.t-dental { --bg: #dff0f2; --blue: #0b5a6c; }
+.t-homeo { --bg: #e7f0d9; --blue: #33551c; }
+.t-mist, .t-sky, .t-aqua, .t-leaf, .t-apricot, .t-gold, .t-h0, .t-h1, .t-h2, .t-h3, .t-paper, .t-dental, .t-homeo {
+  --ink: #0f172a; --ink2: #414e63; --btn: #3155e0; --btnt: #fff; --btnh: #2542bd; --hov: rgba(255, 255, 255, .55);
+}
+.t-mist, .t-sky, .t-aqua, .t-leaf, .t-apricot, .t-gold, .t-h0, .t-h1, .t-h2, .t-h3, .t-paper { --blue: #2542bd; }
+.t-mist, .t-sky, .t-aqua, .t-leaf, .t-apricot, .t-gold, .t-h0, .t-h1, .t-h2, .t-h3, .t-dental, .t-homeo { --line: rgba(15, 23, 42, .16); --sw: rgba(255, 255, 255, .5); }
+
+.t-blue { --bg: #3155e0; --ink2: #dbe5ff; --sw: #2542bd; }
+.t-teal { --bg: #0b5a6c; --ink2: #cdeaf0; --sw: #084655; }
+.t-green { --bg: #33551c; --ink2: #dcebcb; --sw: #26410f; }
+.t-navy { --bg: #152764; --ink2: #c3d0f2; --sw: #0f1d4d; }
+.t-dusk, .t-h4 { --bg: #3b3277; --ink2: #d6d0f5; --sw: #2a2359; }
+.t-night, .t-h5 { --bg: #111214; --ink2: #b0b0b6; --sw: #26272b; }
+.deep { --ink: #fff; --blue: #fff; --line: rgba(255, 255, 255, .24); --btn: #fff; --btnt: var(--bg); --btnh: #dfe7ff; --hov: rgba(255, 255, 255, .13); }
+.t-night, .t-h5 { --blue: #9db6ff; }
+
+.tone { background: var(--bg); color: var(--ink); }
+.deep .logo .mark { background: #fff; color: var(--bg); }
+.deep .again, .deep .t-lab { color: #fff; fill: #fff; }
+.deep .cd-note { color: var(--ink2); }
+.t-dusk.eve .u, .t-h4.eve .u { --s: #2a2359; --in: #3f3680; --c: #3b3277; --sf: #46408f; --l2: #cac3ee; --l3: #b3abdd; --bd: rgba(255, 255, 255, .14); --grt: #1d4a3a; }
+.u-card :focus-visible, .rep :focus-visible { outline-color: var(--acc); }
