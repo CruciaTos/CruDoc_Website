@@ -137,48 +137,6 @@ export function ChartDemo() {
   )
 }
 
-// A root canal told in five drawings, the way CruDoc tells it to a patient.
-const RCT = [
-  ['The problem', 'Decay has reached the nerve inside the tooth. That is why it hurts.'],
-  ['Numb and open', 'We numb the area, then make a small opening to reach inside.'],
-  ['Clean', 'We gently clean out the canals, right down to the tip of each root.'],
-  ['Fill', 'We fill the canals so germs cannot come back.'],
-  ['Protect', 'A cap covers the tooth, so you can chew on it again.'],
-]
-export function RootCanal() {
-  const [i, setI] = useState(0)
-  const pulp = ['#D9534F', '#E58F8A', '#FFFFFF', '#F0926A', '#F0926A'][i]
-  const cap = <path className="rct-cap" d="M84 200C70 150 72 96 96 78c18-14 34 4 50 4s22-14 34-14 18 14 34 14 32-18 50-4c24 18 26 72 12 122-30 14-162 14-192 0z" fill={i === 4 ? '#F7F9FF' : '#FBF8F1'} stroke={i === 4 ? '#3155E0' : '#DDD5C3'} strokeWidth={i === 4 ? 3 : 2} />
-  return (
-    <div className="rct">
-      <svg viewBox="0 0 360 440" role="img" aria-label={`Drawing of a molar. ${RCT[i][0]}: ${RCT[i][1]}`}>
-        <path d="M0 212C40 194 72 196 98 208H262C288 196 320 194 360 212V440H0z" fill="#F3B9B4" />
-        <path d="M0 250C40 238 70 240 96 250H264C290 240 320 238 360 250V440H0z" fill="#EADFC8" />
-        <path d="M92 196C96 250 98 330 122 404c6 18 20 16 24-2 8-44 14-92 34-92s26 48 34 92c4 18 18 20 24 2 24-74 26-154 30-208z" fill="none" stroke="#F3B9B4" strokeWidth="11" />
-        <path d="M92 196C96 250 98 330 122 404c6 18 20 16 24-2 8-44 14-92 34-92s26 48 34 92c4 18 18 20 24 2 24-74 26-154 30-208z" fill="#F0DDB4" stroke="#D9BF8C" strokeWidth="2" />
-        {i < 4 && cap}
-        <path d="M140 172c6-20 14-24 20-10 6-12 34-12 40 0 6-14 14-10 20 10 8 26-2 46-4 70-4 46-2 100 2 146-14-50-14-116-26-146-6-8-18-8-24 0-12 30-12 96-26 146 4-46 6-100 2-146-2-24-12-44-4-70z" fill={pulp} stroke="rgba(15,23,42,.18)" strokeWidth="1.5" style={{ transition: 'fill .5s' }} />
-        {i === 4 && cap}
-        {i === 0 && <path d="M150 82c10 18 14 40 16 74 10 6 18 4 26-2 0-30 8-54 22-72-12 2-20-14-34-14s-18 12-30 14z" fill="#6B4A33" opacity=".85" />}
-        {(i === 1 || i === 2) && <path d="M156 80c4 24 4 52 4 84 14-8 26-8 40 0 0-32 0-60 4-84-10-2-14-12-24-12s-14 10-24 12z" fill="#EEF2FB" />}
-        {i === 3 && <path d="M156 80c4 24 4 52 4 84 14-8 26-8 40 0 0-32 0-60 4-84-10-2-14-12-24-12s-14 10-24 12z" fill="#F4E9D2" />}
-      </svg>
-      <div className="u-card rct-c">
-        <p className="u-sub">Step {i + 1} of {RCT.length}</p>
-        <p className="u-h">{RCT[i][0]}</p>
-        <p className="rct-t" aria-live="polite">{RCT[i][1]}</p>
-        <div className="u-row between">
-          <span className="dots" aria-hidden="true">{RCT.map((_, n) => <i key={n} className={n === i ? 'on' : ''} />)}</span>
-          <span className="u-row">
-            <button type="button" className="u-btn ghost" aria-disabled={!i} onClick={() => i && setI(i - 1)}>Back</button>
-            <button type="button" className="u-btn" onClick={() => setI((i + 1) % RCT.length)}>{i === RCT.length - 1 ? 'Again' : 'Next'}</button>
-          </span>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 // Implant planning, drawn as a diagram: move the implant and watch the distance to the nerve canal.
 export function ImplantPlan() {
   const [len, setLen] = useState(10)

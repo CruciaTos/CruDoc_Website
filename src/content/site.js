@@ -13,7 +13,7 @@ export const mailLink = (subject, body) => `mailto:${SITE.email}?subject=${encod
 
 export const SPECIALITIES = [
   { slug: 'dental', name: 'Dental', line: 'Charting, plans, imaging and a mouth patients can understand.' },
-  { slug: 'physiotherapy', name: 'Physiotherapy', line: 'A 3D body to chart on, and 150 exercises that move.' },
+  { slug: 'physiotherapy', name: 'Physiotherapy', line: 'A 3D body to chart on, and over 180 exercises that move.' },
   { slug: 'homeopathy', name: 'Homeopathy', line: 'From case taking to remedy, on one page.' },
 ]
 
@@ -51,6 +51,6 @@ export const META = {
   '/start': ['Get started with CruDoc', 'Tell us about your clinic and our team will help you set up CruDoc.'],
   '/credits': ['Credits | CruDoc', 'Licences and credits for the open work used on this website.'],
   '/for/dental': ['CruDoc for dental clinics', 'FDI tooth charting, treatment plans, perio by voice, CBCT and DICOM viewing, lab cases and invoices for dental clinics.'],
-  '/for/physiotherapy': ['CruDoc for physiotherapy clinics', 'A 3D body to chart on, 150 moving exercises, home programmes, session packages and progress reports for physiotherapists.'],
+  '/for/physiotherapy': ['CruDoc for physiotherapy clinics', 'A 3D body to chart on, over 180 moving exercises, home programmes, session packages and progress reports for physiotherapists.'],
   '/for/homeopathy': ['CruDoc for homeopathy clinics', 'Case taking, totality, repertorization, a 250-remedy materia medica, dose plans and remedy stock for homeopaths.'],
 }

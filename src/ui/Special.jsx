@@ -61,7 +61,7 @@ export function PatientLink() {
       <div className="p-scr" aria-hidden="true">
         <div className="p-isl" />
         <p className="p-hi">Your exercises, <b>Rohan</b></p>
-        {list.map(([s, t, d]) => <div className="u-card" key={s}><img src={`/media/ex/${s}.webp`} width="264" height="264" alt="" loading="lazy" /><span><strong>{t}</strong><small>{d}</small></span></div>)}
+        {list.map(([s, t, d]) => <div className="u-card" key={s}><img src={`/media/ex/${s}.webp`} width="528" height="528" alt="" loading="lazy" /><span><strong>{t}</strong><small>{d}</small></span></div>)}
         <span className="u-btn">Start</span>
       </div>
     </div>

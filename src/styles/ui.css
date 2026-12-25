@@ -1,5 +1,5 @@
 /* App screens rebuilt in HTML. Everything inside .u is sized in em, so a screen scales as one piece. */
-.u, .chartdemo, .rct, div.implant, .rep {
+.u, .chartdemo, div.implant, .rep {
   --s: #fff; --c: #f1f4f9; --in: #f1f5f9; --l: #0f172a; --l2: #475569; --l3: #64748b; --sep: #e8edf4; --bd: #dce3ec; --acc: #3155e0; --on: #fff; --sf: #e5edff; --sft: #2542bd;
   --am: #b25000; --amt: #fff4e5; --gr: #1f7a37; --grt: #eaf8ee;
   color: var(--l); line-height: 1.38; letter-spacing: -.012em; font-size: 15px;
@@ -8,7 +8,7 @@
   --s: #1c1d20; --c: #111214; --in: #26272b; --l: #f5f5f7; --l2: #b0b0b6; --l3: #98989f; --sep: rgba(255, 255, 255, .08); --bd: rgba(255, 255, 255, .1); --acc: #7399ff; --on: #0b1330; --sf: #232c4a; --sft: #a9c1ff;
   --am: #ffb340; --amt: #33270f; --gr: #4fd573; --grt: #14301c;
 }
-.u *, .chartdemo *, .rct *, div.implant *, .rep * { transition-property: background-color, color, border-color, transform, opacity; transition-duration: .5s; }
+.u *, .chartdemo *, div.implant *, .rep * { transition-property: background-color, color, border-color, transform, opacity; transition-duration: .5s; }
 .u small { font-size: .86em; color: var(--l2); }
 .u strong { font-weight: 500; }
 .ic { flex: none; }
@@ -211,8 +211,6 @@ button.u-btn.ghost:hover { background: var(--bd); color: var(--l); }
 .cd-plan ul { margin: .9em 0 0; min-height: 5.9em; } .cd-plan li { display: grid; grid-template-columns: 2.4em 1fr auto; padding: .72em 0; border-top: 1px solid var(--sep); } .cd-plan li b { font-weight: 550; } .cd-plan li em { font-style: normal; font-variant-numeric: tabular-nums; } .cd-plan .cd-none { display: block; color: var(--l2); }
 .cd-total { padding: .9em 0; border-top: 1px solid var(--l3); font-size: 1.1em; } .cd-total b { font-weight: 550; font-variant-numeric: tabular-nums; } .cd-plan .u-btn { width: 100%; }
 .cd-note, .rep-n { font-size: 14px; color: var(--l2); }
-.rct { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(20px, 4vw, 56px); } .rct svg { max-height: 440px; margin-inline: auto; border-radius: 28px; background: #fff; } .rct-c { font-size: 16px; } .rct-c .u-h { font-size: 1.9em; line-height: 1.15; margin: .2em 0 .35em; } .rct-t { min-height: 4.6em; font-size: 1.1em; color: var(--l2); }
-.dots { display: flex; gap: 6px; } .dots i { width: 7px; height: 7px; border-radius: 9px; background: var(--bd); transition: width .3s; } .dots .on { width: 22px; background: var(--acc); }
 div.implant { display: grid; gap: 16px; } .implant svg { max-height: 400px; margin-inline: auto; } .implant svg text { font: 500 13px 'Geist Variable', sans-serif; fill: #334155; } .nerve { fill: #f7c9c4; stroke: #d5554b; stroke-width: 2; } .screw { fill: #cfd9e8; stroke: #64748b; stroke-width: 1.5; } .thread { stroke: #64748b; stroke-width: 1.5; } .gap { stroke-width: 2.5; stroke-dasharray: 4 4; stroke: #1f8a3d; } .gap.mid { stroke: #c46a00; } .gap.bad { stroke: #d0261f; } .implant svg .gapt { font-size: 17px; font-weight: 600; fill: #1f7a37; } .implant svg .gapt.mid { fill: #a35200; } .implant svg .gapt.bad { fill: #b8140e; }
 .implant label { display: block; } .implant input { width: 100%; height: 44px; accent-color: #3155e0; margin: 0; } .imp-s { font-weight: 500; color: #1f7a37; } .imp-s.mid { color: #a35200; } .imp-s.bad { color: #b8140e; }
 
@@ -223,12 +221,10 @@ div.implant { display: grid; gap: 16px; } .implant svg { max-height: 400px; marg
 .rep-w { flex: none; display: flex; align-items: flex-end; gap: 3px; height: 18px; } .rep-w i { width: 5px; height: 8px; border-radius: 3px; background: #cdd6e3; } .rep-w i:nth-child(2) { height: 13px; } .rep-w i:nth-child(3) { height: 18px; } .w1 i:nth-child(1), .w2 i:nth-child(-n+2), .w3 i { background: var(--acc); }
 .g { display: inline-grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; font-size: .94em; } .g3 { background: #3155e0; color: #fff; } .g2 { background: #c9d8ff; } .g1 { box-shadow: inset 0 0 0 1px #aebfe6; } .g0 { color: var(--l3); } .rep-n { margin-top: 1em; }
 
-.frames { position: relative; } .frames img, .frames canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .frames canvas { opacity: 0; } .frames.ready canvas { opacity: 1; } .frames.ready img { opacity: 0; } .frames.drag { cursor: grab; touch-action: pan-y; user-select: none; } .frames.drag:active { cursor: grabbing; } .hint { transition: opacity .4s; } .frames.drag:not(.ready) + .hint { opacity: 0; }
+.frames { position: relative; } .frames img, .frames canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .frames canvas { opacity: 0; } .frames.ready canvas { opacity: 1; } .frames.ready img { opacity: 0; } .frames.drag { cursor: grab; touch-action: pan-y; user-select: none; } .frames.drag:active { cursor: grabbing; } .hint { transition: opacity .4s; } .frames.drag:not(.ready) + .hint, .frames.drag:not(.ready) + .mouth-c .hint { opacity: 0; }
 
 @media (max-width: 860px) {
-  .chartdemo, .rct, .curo { grid-template-columns: minmax(0, 1fr); }
-  .rct-c .between { flex-wrap: wrap; }
-  .rct svg { max-height: 330px; }
+  .chartdemo, .curo { grid-template-columns: minmax(0, 1fr); }
   .cu-phone { height: 250px; }
   .cu-back p:last-child { display: none; }
 }

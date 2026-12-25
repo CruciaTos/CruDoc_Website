@@ -3,7 +3,8 @@ import Frames from '../ui/Frames.jsx'
 import Icon from '../ui/Icon.jsx'
 import Repertory from '../ui/Repertory.jsx'
 import { Compare, Dose, Lab, PatientLink, Perio, Sessions, Weigh } from '../ui/Special.jsx'
-import { ChartDemo, ImplantPlan, RootCanal } from '../ui/Teeth.jsx'
+import { Explain, Mouth } from '../ui/Mouth.jsx'
+import { ChartDemo, ImplantPlan } from '../ui/Teeth.jsx'
 import { tint, tone } from '../ui/tone.js'
 
 const Top = ({ title, lead, children }) => <section className={tone('ink')}><div className="wrap top"><h1 className="h1">{title}</h1><div className="hero-b"><p className="lead">{lead}</p><div className="cta"><a className="btn" href="/start">Get started</a></div></div></div><div className="wrap opens">{children}</div></section>
@@ -14,8 +15,12 @@ const Side = ({ title, text, note, children, flip, cls = '' }) => <section class
 export function Dental() {
   return (
     <div className={tone('fog')}>
-      <Top title="Every tooth, every visit." lead="Chart in FDI, build the plan tooth by tooth and turn what the patient accepts into an invoice."><ChartDemo /></Top>
-      <Side title="Let them see the problem." text="A 3D mouth opens from your tooth chart and explains 12 treatments step by step, in words a patient understands. Here is one, as a drawing."><RootCanal /></Side>
+      <section className={'phero den ' + tone('ink')}><div className="wrap">
+        <div className="phero-t"><h1 className="h1">Every tooth, every visit.</h1><p className="lead">Chart, plan and invoice from one screen. When a patient needs to see it, open the mouth in 3D.</p><div className="cta"><a className="btn" href="/start">Get started</a></div></div>
+        <div className="phero-b"><Mouth /></div>
+      </div></section>
+      <section className={tone('ink') + ' den-c'}><div className="wrap"><div className="den-h"><h2 className="h2">Tap a tooth.<br />The plan writes itself.</h2><p className="lead">Chart in FDI, build the plan tooth by tooth and turn what the patient accepts into an invoice.</p></div><ChartDemo /></div></section>
+      <section className={tone('ink') + ' den-x'}><div className="wrap"><div className="den-h"><h2 className="h2">Let them see the problem.</h2><p className="lead">The 3D mouth opens from your tooth chart and explains 12 treatments step by step, in words a patient understands.</p></div><Explain /></div></section>
       <section className={tone('night') + ' band'}><div className="wrap side"><div className="side-t"><h2 className="h2">Call out the pockets.</h2><p className="lead">Say the readings in English and the perio chart fills in while your gloves stay on. Add bone loss and risk factors, and CruDoc suggests the stage and grade from the 2017 classification, with the reasons.</p></div><div className="side-v"><Perio /></div></div></section>
       <Side flip title="See how far the nerve is." text="Open a CBCT beside the patient’s record, trace the canal and place an implant. The distance turns green, amber or red as you plan." note="A simplified diagram. The CBCT viewer runs on computers and tablets, and supports your planning. It is not a surgical guide." cls={'panel ' + tint('ink')}><ImplantPlan /></Side>
       <section className="wrap"><div className={'panel p-lab ' + tint('ink')}><div className="panel-h"><h2 className="h2">Where is that crown?</h2><p className="lead">Follow each case from scan to fitted, with material, shade and due date. The lab prescription goes out on WhatsApp.</p></div><Lab /></div></section>
@@ -36,8 +41,9 @@ export function Dental() {
 }
 
 const EX = [['knee-bodyweight-squat', 'Squat'], ['core-bird-dog', 'Bird dog'], ['shoulder-pendulum', 'Pendulum'], ['lb-cat-camel', 'Cat camel'], ['hip-clamshell', 'Clamshell'], ['neck-chin-tuck', 'Chin tuck'], ['back-open-book', 'Open book'], ['lb-bridge', 'Bridge'], ['shoulder-wall-slide', 'Wall slide'], ['core-dead-bug', 'Dead bug'], ['ankle-calf-raise', 'Calf raise'], ['hip-flexor-stretch', 'Hip flexor']]
-const TR = [['tens', 'TENS'], ['us', 'Ultrasound'], ['ift', 'IFT'], ['cupping', 'Cupping'], ['tape', 'Taping'], ['eneedle', 'Electro needling']]
-const Exercises = ({ items, cls = '' }) => <ul className={'exs ' + cls}>{items.map(([s, t]) => <li key={s}><img src={`/media/ex/${s}.webp`} width="264" height="264" alt="" loading="lazy" /><span>{t}</span></li>)}</ul>
+const TR = [['tens', 'TENS'], ['us', 'Ultrasound'], ['cupping', 'Cupping'], ['tape', 'Taping'], ['traclum', 'Traction'], ['cpm', 'Knee machine']]
+const KIT = [['knee-static-bike', 'Exercise bike', 413, 665], ['gait-parallel-bars', 'Parallel bars', 859, 775], ['ball-seated-pelvic-tilt', 'Exercise ball', 376, 615], ['shoulder-overhead-pulley', 'Pulley', 314, 855]]
+const Exercises = ({ items, cls = '' }) => <ul className={'exs ' + cls}>{items.map(([s, t]) => <li key={s}><img src={`/media/ex/${s}.webp`} width="528" height="528" alt="" loading="lazy" /><span>{t}</span></li>)}</ul>
 
 export function Physio() {
   return (
@@ -47,8 +53,11 @@ export function Physio() {
         <div className="phero-b"><Frames dir="body" count={36} w={410} h={855} mode="drag" eager alt="A 3D model of the muscles of the body" /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
         <Credit />
       </div></section>
-      <Side title="150 exercises. Every one moves." text="Patients see how the movement is done and which muscles do the work. Pick from the library, set the sets and reps, and send the plan." cls={'panel p-squat ' + tint('ink')}><Frames dir="squat" count={24} still={12} w={399} h={799} mode="scroll" alt="A 3D body performing a squat as the page scrolls" /></Side>
+      <Side title="Over 180 exercises. Every one moves." text="Patients see how the movement is done and which muscles do the work. Pick from the library, set the sets and reps, and send the plan." cls={'panel p-squat ' + tint('ink')}><Frames dir="squat" count={24} still={12} w={399} h={799} mode="scroll" alt="A 3D body performing a squat as the page scrolls" /></Side>
       <div className={'wallband ' + tone('ink')}><div className="wrap"><h2 className="h3 mb-s">A few from the library</h2><Exercises items={EX} /></div>
+      <section className="wrap kit"><h2 className="h2">They see the equipment too.</h2><p className="lead">Patients see how to hold it, where to stand and how it should move. When an exercise needs something, it says so.</p>
+        <ul>{KIT.map(([s, t, w, h]) => <li key={s} style={{ flexGrow: w }}><img src={`/media/kit/${s}.webp`} width={w} height={h} alt="" loading="lazy" /><span>{t}</span></li>)}</ul>
+        <p className="kit-m">Also resistance bands, dumbbells, kettlebells, ankle weights, foam rollers, wobble boards, steps, cones, walking frames and crutches.</p></section>
       <Side flip title="See inside a treatment." text="29 treatments shown on the body in four steps, with a cut through the layers beneath. Plain words for the patient, clinical words for you."><Exercises items={TR} cls="six" /></Side><div className="wrap crd"><Credit /></div></div>
       <section className={tone('fog') + ' band'}><div className="wrap side"><div className="side-t"><h2 className="h2">Bill the package once.</h2><p className="lead">Tick off each session in a tap. CruDoc tells you when a package is about to end, and when someone stops coming with sessions left.</p></div><div className="side-v"><Sessions /></div></div></section>
       <Side title="Their plan, on their phone." text="Send a private link by WhatsApp or email. The page shows the exercises and treatments from the session, with no surname, phone number or findings on it. You can turn it off at any time." cls={'panel p-link ' + tint('ink')}><PatientLink /></Side>
