@@ -36,7 +36,11 @@ export function FeaturePage({ slug }) {
       <section className={tone(slug === 'voice' ? 'night' : 'ink')}><div className="wrap top">
         <App n={slug} /><h1 className="h1">{f.title}</h1>
         <div className="hero-b"><p className="lead"><b>{f.name}.</b> {f.lead}</p><div className="cta"><a className="btn" href="/start">Get started</a></div></div>
-      </div><div className="wrap opens"><div className="stagep"><Demo /></div></div></section>
+      </div><div className="wrap opens"><div className="stagep"><Demo /></div></div>
+        {f.talk && <div className="lang wrap"><h2 className="h2">{f.talk.title}</h2><p className="lead">{f.talk.text}</p>
+          <ul>{f.talk.say.map(([q, d]) => <li key={q}><q>{q}</q><span>{d}</span></li>)}</ul>
+          <small>Speech recognition by Sarvam, built for Indian languages.</small></div>}
+      </section>
       <section className="sec wrap two">
         <h2 className="h2 stick">How it works</h2>
         <ol className="steps">{f.steps.map(([t, d], i) => <li key={t}><i>{i + 1}</i><div><h3 className="h3">{t}</h3><p className="sub">{d}</p></div></li>)}</ol>

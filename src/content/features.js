@@ -12,6 +12,15 @@ export const FEATURES = {
     line: 'Answers the phone, day or night.',
     title: 'It picks up. Always.',
     lead: 'When you can’t reach the phone, the AI receptionist does. It checks your real free slots, reads the time back to the caller and books the visit.',
+    talk: {
+      title: 'Patients can just talk.',
+      text: 'Eleven Indian languages and English, or a few in one sentence. Nobody has to press a number to choose one. The receptionist understands, and books the visit.',
+      say: [
+        ['Kal subah ka appointment milega?', 'Offers tomorrow morning’s free slots'],
+        ['Mala udya evening la yaycha aahe', 'Looks for a slot tomorrow evening'],
+        ['Friday ko nahi aa sakta, change kar do', 'Finds another time and moves the visit'],
+      ],
+    },
     steps: [
       ['Keep your clinic number', 'Forward every call, or only the ones you miss. CruDoc guides you through it for Jio, Airtel, Vi and BSNL.'],
       ['It talks to the caller', 'It offers only the slots that are actually free, then books, moves or cancels the visit.'],
@@ -19,7 +28,7 @@ export const FEATURES = {
     ],
     details: [
       ['Open round the clock', 'Late evenings, Sundays and the middle of a procedure.'],
-      ['Speaks their language', 'English, Hindi and Marathi. It follows whichever the caller uses.'],
+      ['Speaks their language', 'Hindi, Marathi, Gujarati, Punjabi, Bengali, Assamese, Odia, Tamil, Telugu, Kannada, Malayalam and English. If a caller switches halfway, so does the receptionist.'],
       ['Knows its limits', 'It never answers medical or fee questions. Those wait for you.'],
       ['Leaves a message for you', 'If nobody can take the call, you get a callback card with the reason.'],
     ],
@@ -118,7 +127,19 @@ export const FEATURES = {
     name: 'Curo, by voice or text',
     line: 'Ask for it, and it’s done.',
     title: 'Just say it.',
-    lead: 'Curo is the assistant inside CruDoc. Say “book Riya tomorrow at five” and it finds the slot, asks if that’s right and books it.',
+    lead: 'Curo is the assistant inside CruDoc. Ask in your own language, or mix a few. It finds the slot, checks with you and books it.',
+    talk: {
+      title: 'Say it in your language.',
+      text: 'Eleven Indian languages, and English. Mix them in one sentence if you like. The names on the screen stay the same, so “dashboard” is always “dashboard”.',
+      say: [
+        ['Dashboard dikhao', 'Hindi'],
+        ['Dashboard dakhav', 'Marathi'],
+        ['Dashboard batavo', 'Gujarati'],
+        ['Dashboard kaattu', 'Tamil'],
+        ['Dashboard dekhao', 'Bengali'],
+        ['Riya ko kal five o’clock book karo', 'Hindi and English'],
+      ],
+    },
     steps: [
       ['Hold and talk', 'Hold the space bar on a computer, or the bottom bar on a phone. Or type.'],
       ['See what it understood', 'The screen opens and fills in as you speak. Instant response, under 0.4 seconds.'],
@@ -131,6 +152,7 @@ export const FEATURES = {
       ['Names stay private', 'Curo’s AI model works with markers in place of patient names, phones and ID numbers.'],
     ],
     faq: [
+      ['Which languages does Curo understand?', 'Hindi, Marathi, Gujarati, Punjabi, Bengali, Assamese, Odia, Tamil, Telugu, Kannada, Malayalam and English. On their own, or mixed in one sentence.'],
       ['Can I type instead?', 'Yes. Curo understands the same requests typed into the chat. Everyday changes happen straight away with an Undo. Money, messages and prescriptions wait for your OK.'],
       ['Where does voice work?', 'On Android, iPhone and Windows.'],
       ['Can I turn it off?', 'Yes. Cloud AI is off until you allow it, and you can turn it off again in Settings.'],

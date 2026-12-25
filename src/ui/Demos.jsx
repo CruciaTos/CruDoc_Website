@@ -212,8 +212,8 @@ export function Team() {
 // Curo as it appears on the phone: hold, speak, confirm, undo.
 const ASKS = [
   { say: 'Book Riya tomorrow at five', q: 'Book Riya Sen for 5:00 PM tomorrow?', done: 'Booked. Riya Sen, tomorrow 5:00 PM' },
-  { say: 'Mark Rahul’s visit as done', q: 'Mark Rahul Verma’s visit as done?', done: 'Marked done. Rahul Verma' },
-  { say: 'Move Kavya to Friday morning', q: 'Move Kavya Iyer to Friday, 10:30 AM?', done: 'Moved to Friday, 10:30 AM' },
+  { say: 'Rahul ka visit done karo', q: 'Mark Rahul Verma’s visit as done?', done: 'Marked done. Rahul Verma' },
+  { say: 'Kavya ko Friday subah shift karo', q: 'Move Kavya Iyer to Friday, 10:30 AM?', done: 'Moved to Friday, 10:30 AM' },
 ]
 export function Curo() {
   const [ask, setAsk] = useState(0)
