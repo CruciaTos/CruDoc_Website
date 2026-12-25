@@ -63,7 +63,7 @@ export const FEATURES = {
     details: [
       ['No medical details', 'A reminder says when and where. It never says why.'],
       ['Easy to stop', 'A patient replies STOP, or “band”, and the messages end.'],
-      ['See what was delivered', 'Sent, queued, failed or skipped. If one fails, you hear about it the same evening.'],
+      ['See what was delivered', 'Sent, delivered, read or failed. If one fails, you hear about it the same evening.'],
       ['Follow-ups remembered', 'Set a review date in the note, and it comes back to you when it is due.'],
     ],
     faq: [

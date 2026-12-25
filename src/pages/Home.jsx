@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import { FEATURES, GROUPS } from '../content/features.js'
-import { FAQ, SECURITY, SPECIALITIES } from '../content/site.js'
+import { ORDER, FEATURES } from '../content/features.js'
+import { FAQ, GUARD, SECURITY, SPECIALITIES } from '../content/site.js'
 import { clamp, reduced, useScroll } from '../motion.js'
-import { Closing, Credit, Faq, Go, Rows } from '../ui/Bits.jsx'
+import { Closing, Credit, Faq, FeatureTiles, Go, Tiles } from '../ui/Bits.jsx'
 import { Call, Close, Curo, Pay, Remind, Scan, Scribe } from '../ui/Demos.jsx'
 import Frames from '../ui/Frames.jsx'
 import Icon from '../ui/Icon.jsx'
@@ -14,7 +14,7 @@ import { tint, tone } from '../ui/tone.js'
 function Hero() {
   const [sp, setSp] = useState('dental')
   return (
-    <section className={tone('blue')}><div className="hero wrap opens">
+    <section className={tone('ink')}><div className="hero wrap opens">
       <h1 className="h1">The calm behind a busy clinic.</h1>
       <div className="hero-b">
         <p className="lead">CruDoc answers the phone, drafts your notes and keeps every patient, payment and follow-up in one place.</p>
@@ -35,23 +35,23 @@ function Statement() {
     const r = el.getBoundingClientRect()
     el.style.setProperty('--p', clamp((innerHeight * 0.9 - r.top) / (innerHeight * 0.42 + r.height)))
   })
-  return <section className={tone('sky')}><div className="sec wrap"><p className="say" ref={ref} style={{ '--n': SAY.length }}>{SAY.map((w, i) => <span key={i} style={{ '--i': i }} className={i < 5 ? 'you' : ''}>{w} </span>)}</p></div></section>
+  return <section className={tone('ink')}><div className="sec wrap"><p className="say" ref={ref} style={{ '--n': SAY.length }}>{SAY.map((w, i) => <span key={i} style={{ '--i': i }} className={i < 5 ? 'you' : ''}>{w} </span>)}</p></div></section>
 }
 
 function Specialities() {
   return (
     <section className="wrap spec">
       <h2 className="h2">Built around what you practise.</h2>
-      <article className={'panel p-den ' + tint('teal')}>
+      <article className={'panel p-den ' + tint('ink')}>
         <div className="panel-h"><h3 className="h3">Dental: from the chart to the invoice.</h3><p className="sub">Tap a tooth and mark it. The plan and the estimate follow.</p><Go to="/for/dental">See dental</Go></div>
         <ChartDemo />
       </article>
       <div className="spec-2">
-        <article className={'panel p-phy ' + tint('blue')}>
+        <article className={'panel p-phy ' + tint('ink')}>
           <div className="panel-h"><h3 className="h3">Physiotherapy: show them where it hurts.</h3><p>A 3D body to turn, chart on and teach with.</p><Go to="/for/physiotherapy">See physiotherapy</Go><Credit /></div>
           <div className="phy-b"><Frames dir="body" count={36} w={410} h={855} mode="drag" alt="A 3D model of the muscles of the body" /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
         </article>
-        <article className={'panel p-hom ' + tint('green')}>
+        <article className={'panel p-hom ' + tint('ink')}>
           <div className="panel-h"><h3 className="h3">Homeopathy: weigh the case, rubric by rubric.</h3><Go to="/for/homeopathy">See homeopathy</Go></div>
           <Repertory compact />
         </article>
@@ -79,6 +79,7 @@ function Day() {
   return (
     <>
     <div className={`daywrap tone t-h${i}` + (i > 3 ? ' deep eve' : '')}>
+      <div className="skies" aria-hidden="true"><div className="sky">{DAY.map((d, n) => <i key={d[0]} className={n === i ? 'on' : ''} />)}<b /></div></div>
       <section id="day" className="wrap day" ref={ref}>
         <header><h2 className="h2">One day at the clinic.</h2><p className="lead">Six moments when CruDoc takes something off your hands.</p></header>
         <div className="day-g">
@@ -95,7 +96,7 @@ function Day() {
         </div>
       </section>
     </div>
-    <div className={tone('night') + ' band curo-b'}>
+    <div className={tone('night')}>
       <section className="wrap curo-s"><header><h2 className="h2">Ask Curo. It does the tapping.</h2><p className="lead">Hold, say what you need and check it. Instant response, under 0.4 seconds.</p></header><Curo /><Go to="/features/voice">More about Curo</Go></section>
     </div>
     </>
@@ -109,17 +110,16 @@ export default function Home() {
       <Statement />
       <Specialities />
       <Day />
-      <section className={tone('sky')}><div className="sec wrap two">
-        <div className="stick"><h2 className="h2">Records stay with your clinic.</h2><p className="sub gapt-s">Who can see what is your decision, and AI waits for your approval where it matters.</p><Go to="/security">How we look after data</Go></div>
-        <Rows items={[0, 1, 2, 5, 7].map((n) => SECURITY[n])} />
+      <section className={tone('ink')}><div className="sec wrap">
+        <h2 className="h2 mb">Records stay with your clinic.</h2>
+        <Tiles items={[0, 1, 2, 5, 7, 9].map((n) => SECURITY[n])} apps={[0, 1, 2, 5, 7, 9].map((n) => GUARD[n])} />
+        <div className="gapt-s"><Go to="/security">How we look after data</Go></div>
       </div></section>
       <section className="sec wrap index">
         <h2 className="h2">Everything else is here too.</h2>
-        {GROUPS.map((g) => (
-          <div className="ix" key={g.name}><h3>{g.name}</h3><ul>{g.slugs.map((s) => <li key={s}><a href={'/features/' + s}><strong>{FEATURES[s].name}</strong><span>{FEATURES[s].line}</span><Icon n="arrow" /></a></li>)}</ul></div>
-        ))}
+        <FeatureTiles slugs={ORDER}><li><a className={'all ' + tint('ink')} href="/features"><strong>See it all.</strong><span>Every feature, in one page.</span><Icon n="arrow" s={1.8} w={1.5} /></a></li></FeatureTiles>
       </section>
-      <Faq items={FAQ} title="Before you ask." tone="apricot" />
+      <Faq items={FAQ} title="Before you ask." />
       <Closing />
     </>
   )

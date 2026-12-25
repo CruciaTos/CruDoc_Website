@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
-import { SECURITY, SITE, SPECIALITIES, mailLink, waLink } from '../content/site.js'
-import { Closing, Go, Rows } from '../ui/Bits.jsx'
+import { GUARD, SECURITY, SITE, SPECIALITIES, mailLink, waLink } from '../content/site.js'
+import { Closing, Go, Tiles } from '../ui/Bits.jsx'
 import { Team } from '../ui/Demos.jsx'
 import { tint, tone } from '../ui/tone.js'
 
 export function Security() {
   return (
     <>
-      <section className={tone('navy')}><div className="wrap top"><h1 className="h1">Your patients trust you. We protect that.</h1><p className="lead">What CruDoc does to look after patient data, in plain words.</p></div><div className="wrap opens"><Rows items={SECURITY} /></div></section>
-      <section className={tone('apricot')}><div className="sec wrap side"><div className="side-t"><h2 className="h2">Each role sees its own part.</h2><p className="lead">Reception runs the day without opening a clinical record. Your accountant sees the money and not the medicine.</p></div><div className="side-v"><Team /></div></div></section>
+      <section className={tone('ink')}><div className="wrap top"><h1 className="h1">Your patients trust you. We protect that.</h1><p className="lead">What CruDoc does to look after patient data, in plain words.</p></div><div className="wrap opens"><Tiles items={SECURITY} apps={GUARD} /></div></section>
+      <section className={tone('fog')}><div className="sec wrap side"><div className="side-t"><h2 className="h2">Each role sees its own part.</h2><p className="lead">Reception runs the day without opening a clinical record. Your accountant sees the money and not the medicine.</p></div><div className="side-v"><Team /></div></div></section>
       <section className="sec wrap two"><h2 className="h2">Read the details</h2><div><p className="lead">Our privacy policy lists what is collected, why, and which services process it.</p><div className="cta gapt-s"><a className="btn line" href={SITE.privacy} target="_blank" rel="noreferrer">Privacy policy</a><a className="btn line" href={SITE.terms} target="_blank" rel="noreferrer">Terms</a></div><p className="sub gapt-s">Found something that worries you? Write to <a className="ul" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p></div></section>
       <Closing />
     </>
@@ -41,7 +41,7 @@ export function Start() {
     <label className="field"><span>{label}</span><input name={name} aria-invalid={!!err[name]} aria-describedby={err[name] ? 'e-' + name : undefined} {...props} />{err[name] && <em id={'e-' + name}>{err[name]}</em>}</label>
   )
   return (
-    <section className={tone('blue')}><div className="wrap start">
+    <section className={tone('ink')}><div className="wrap start">
       <div><h1 className="h1">Let’s get you started.</h1><p className="lead">Tell us about your clinic. We’ll show you CruDoc with your speciality’s tools, talk through the price and help you move in.</p>
         <dl className="reach"><div><dt>WhatsApp or call</dt><dd><a href={'tel:' + SITE.phone.replace(/\s/g, '')}>{SITE.phone}</a></dd></div><div><dt>Email</dt><dd><a href={'mailto:' + SITE.email}>{SITE.email}</a></dd></div></dl></div>
       <form className={'form ' + tint('paper')} onSubmit={submit} noValidate>
@@ -60,7 +60,7 @@ export function Start() {
 export function Credits() {
   return (
     <>
-      <section className={tone('sky')}><div className="wrap top"><h1 className="h1">Credits</h1><p className="lead">The open work this website is built with.</p></div></section>
+      <section className={tone('fog')}><div className="wrap top"><h1 className="h1">Credits</h1><p className="lead">The open work this website is built with.</p></div></section>
       <section className="sec wrap"><dl className="rows one">
         <div><dt>3D anatomy</dt><dd>The body, exercise and treatment images are rendered from the 3D models of <a className="ul" href="https://www.z-anatomy.com" target="_blank" rel="noreferrer">Z-Anatomy</a> and <a className="ul" href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noreferrer">BodyParts3D</a>, © The Database Center for Life Science, licensed under <a className="ul" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. We changed the pose, colours, lighting and background. These images are shared under the same licence.</dd></div>
         <div><dt>Typeface</dt><dd>Geist, © The Geist Project Authors, SIL Open Font License 1.1.</dd></div>
@@ -73,5 +73,5 @@ export function Credits() {
 }
 
 export function Missing() {
-  return <section className={tone('blue')}><div className="wrap top missing"><h1 className="h1">This page isn’t here.</h1><p className="lead">It may have moved. These will get you back on track.</p><div className="cta"><a className="btn" href="/">Go to the homepage</a><Go to="/features">All features</Go></div></div></section>
+  return <section className={tone('ink')}><div className="wrap top missing"><h1 className="h1">This page isn’t here.</h1><p className="lead">It may have moved. These will get you back on track.</p><div className="cta"><a className="btn" href="/">Go to the homepage</a><Go to="/features">All features</Go></div></div></section>
 }

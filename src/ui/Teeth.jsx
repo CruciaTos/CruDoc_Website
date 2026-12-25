@@ -189,8 +189,8 @@ export function ImplantPlan() {
   return (
     <div className="implant">
       <svg viewBox="0 0 320 380" role="img" aria-label={`Diagram of an implant ${len} millimetres long, ${gap} millimetres above the nerve canal`}>
-        <path d="M70 100C62 180 60 270 92 330c24 40 112 40 136 0 32-60 30-150 22-230-40-16-140-16-180 0z" fill="none" stroke="currentColor" strokeWidth="9" opacity=".28" />
-        <path d="M84 112C78 190 78 262 104 316c20 32 92 32 112 0 26-54 26-126 20-204-34-10-118-10-152 0z" fill="currentColor" opacity=".07" />
+        <path d="M70 100C62 180 60 270 92 330c24 40 112 40 136 0 32-60 30-150 22-230-40-16-140-16-180 0z" fill="#f8edd5" stroke="#d9bf8c" strokeWidth="9" />
+        <path d="M84 112C78 190 78 262 104 316c20 32 92 32 112 0 26-54 26-126 20-204-34-10-118-10-152 0z" fill="#f0ddb4" />
         <circle cx="160" cy="306" r="13" className="nerve" />
         <text x="180" y="311">Nerve</text>
         <path d={`M142 92h36l-3 ${y - 100}q-15 14-30 0z`} className="screw" />

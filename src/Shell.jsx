@@ -28,7 +28,7 @@ export function Nav() {
     const run = () => {
       raf = 0
       const under = [...document.querySelectorAll('.tone')].filter((e) => { const r = e.getBoundingClientRect(); return r.top < 36 && r.bottom > 36 }).pop()
-      setLook(under ? under.className.match(/\bt-\w+|\bdeep\b/g).join(' ') : scrollY > 36 ? 't-mist' : null)
+      setLook(under ? under.className.match(/\bt-\w+|\bdeep\b/g).join(' ') : scrollY > 36 ? 't-fog' : null)
       document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(under || document.body).backgroundColor)
     }
     const on = () => { raf ||= requestAnimationFrame(run) }
@@ -83,7 +83,7 @@ export function Nav() {
 
 export function Footer() {
   return (
-    <footer className={'foot ' + tone('navy')}><div className="wrap">
+    <footer className={'foot ' + tone('ink')}><div className="wrap">
       <div className="foot-g">
         <div><a className="logo" href="/" aria-label="CruDoc home"><Mark />CruDoc</a><p className="foot-a">For dental, physiotherapy and homeopathy clinics in India.</p></div>
         <div><h2>Product</h2><ul><li><a href="/features">All features</a></li>{SPECIALITIES.map((s) => <li key={s.slug}><a href={'/for/' + s.slug}>{s.name}</a></li>)}<li><a href="/security">Security</a></li></ul></div>

@@ -219,16 +219,22 @@ export function Curo() {
   const [ask, setAsk] = useState(0)
   const [st, setSt] = useState('rest')
   const [typed, setTyped] = useState('')
+  const [auto, setAuto] = useState(false)
   const timers = useRef([])
   const isl = useRef(null)
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = [] }
-  useEffect(() => clear, [])
+  useEffect(() => {
+    if (reduced()) return clear
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); timers.current.length || run(0, true) } }, { threshold: 0.7 })
+    io.observe(isl.current)
+    return () => { io.disconnect(); clear() }
+  }, [])
   const later = (f, ms) => timers.current.push(setTimeout(f, ms))
   const move = (next) => { setSt(next); isl.current.focus({ preventScroll: true }) }
-  const run = (i) => {
-    clear(); setAsk(i); setSt('listen')
+  const run = (i, self) => {
+    clear(); setAuto(!!self); setAsk(i); setSt('listen')
     const top = isl.current.getBoundingClientRect().top
-    if (top < 76) glide(scrollY + top - 92) // on a phone the answer opens above the prompts
+    if (!self && top < 76) glide(scrollY + top - 92) // on a phone the answer opens above the prompts
     const words = ASKS[i].say.split(' ')
     if (reduced()) { setTyped(ASKS[i].say); later(() => setSt('ask'), 600); return }
     setTyped('')
@@ -239,7 +245,7 @@ export function Curo() {
   return (
     <div className="curo">
       <div className="cu-phone">
-        <p className="vh" role="status">{{ ask: a.q, done: a.done, undo: 'Undone. Nothing was changed.' }[st] || ''}</p>
+        <p className="vh" role="status">{{ ask: a.q, done: a.done, undo: 'Undone. Nothing was changed.' }[auto && st === 'ask' ? '' : st] || ''}</p>
         <div className={'cu-isl ' + st} ref={isl} tabIndex={-1}>
           {st === 'rest' && <span className="cu-rest"><Icon n="mic" /> Ask Curo</span>}
           {st === 'listen' && <><div className="u-row between"><span className="cu-l"><Wave /> Listening</span></div><p>{typed || ' '}</p></>}
@@ -247,7 +253,7 @@ export function Curo() {
           {st === 'done' && <><span className="cu-ok"><Icon n="check" w={2.4} /> Done</span><div className="u-row between"><p>{a.done}</p><button type="button" className="undo" onClick={() => move('undo')}>Undo</button></div></>}
           {st === 'undo' && <><span className="cu-l"><Icon n="undo" /> Undone</span><p>Nothing was changed.</p></>}
         </div>
-        <div className="cu-back" aria-hidden="true"><i /><i /><i /></div>
+        <div className="cu-back" aria-hidden="true">{[['11:30', 'Vikram Singh', 'Crown fitting'], ['11:50', 'Kavya Iyer', 'Root canal'], ['12:10', 'Lakshmi Reddy', 'Check-up']].map((v) => <p key={v[0]}><time>{v[0]}</time><span><b>{v[1]}</b>{v[2]}</span></p>)}</div>
       </div>
       <div className="cu-asks" role="group" aria-label="Try asking Curo">
         <p>Try one</p>

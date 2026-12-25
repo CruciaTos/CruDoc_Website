@@ -28,6 +28,8 @@ export const FAQ = [
   ['Will my team need training?', 'CruDoc is made to be simple from the first screen. There’s a one-minute tour, and you can ask Curo how to do something at any time.'],
 ]
 
+// The icon and colour for each item in SECURITY, in the same order.
+export const GUARD = [['folder', 'blue'], ['pin', 'coral'], ['lock', 'green'], ['phone', 'cyan'], ['grid', 'violet'], ['people', 'violet'], ['clock', 'amber'], ['check', 'green'], ['spark', 'blue'], ['mic', 'coral']]
 export const SECURITY = [
   ['Your clinic owns its records', 'We process them to run CruDoc for you. We don’t sell them, and we don’t show advertising.'],
   ['Hosted in India', 'CruDoc’s database, file storage and server functions are hosted in India. Some services you choose to use, such as AI, maps and messaging, may process data elsewhere.'],
