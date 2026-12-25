@@ -5,6 +5,7 @@ import { createServer, loadEnv } from 'vite'
 
 const env = loadEnv('production', process.cwd(), 'VITE_')
 const url = (process.env.VITE_SITE_URL || env.VITE_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : '')).replace(/\/+$/, '')
+const ALT = 'The CruDoc dashboard under the words "The calm behind a busy clinic."'
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const vite = await createServer({ optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' })
 try {
@@ -19,9 +20,10 @@ try {
     const full = url + (path === '/' ? '/' : path)
     const head = [
       font && `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin>`,
-      `<meta property="og:type" content="website"><meta property="og:site_name" content="CruDoc">`,
+      `<meta property="og:type" content="website"><meta property="og:site_name" content="CruDoc"><meta property="og:locale" content="en_IN">`,
       `<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(text)}">`,
-      url && found && `<link rel="canonical" href="${full}"><meta property="og:url" content="${full}"><meta property="og:image" content="${url}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(text)}">`,
+      url && found && `<link rel="canonical" href="${full}"><meta property="og:url" content="${full}"><meta property="og:image" content="${url}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="${esc(ALT)}"><meta name="twitter:image" content="${url}/og.png"><meta name="twitter:image:alt" content="${esc(ALT)}">`,
       !found && `<meta name="robots" content="noindex">`,
       path === '/' && `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'CruDoc', applicationCategory: 'MedicalApplication', operatingSystem: 'Android, iOS, Windows, Web', description: text, publisher: { '@type': 'Organization', name: SITE.company, email: SITE.email, telephone: SITE.phone } }).replace(/</g, '\\u003c')}</script>`,
     ].filter(Boolean).join('\n')

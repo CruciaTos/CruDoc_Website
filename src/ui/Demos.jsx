@@ -39,7 +39,7 @@ export function Scribe() {
     <div className="u demo d-scribe" ref={ref}>
       <div className="u-card">
         <div className="u-row between"><span className="u-row"><span className={'rec' + (n > 1 ? ' off' : '')} /><strong>{n > 1 ? 'Review session note' : 'Recording'}</strong></span><small>{n > 1 ? 'AI draft' : 'Patient agreed'}</small></div>
-        <p className={'heard ' + at(n, 0).className}>“My right knee still hurts on the stairs, doctor. Two weeks now, and going down is worse. But it bends more than last time.”</p>
+        <p className={'heard hangq ' + at(n, 0).className}>“My right knee still hurts on the stairs, doctor. Two weeks now, and going down is worse. But it bends more than last time.”</p>
         <dl>{NOTE.map(([k, v], i) => <div key={k} {...at(n, i + 1)}><dt>{k}</dt><dd>{v}{k === 'Follow-up' && <mark>Check this</mark>}</dd></div>)}</dl>
         <div className={'u-row ' + at(n, 5).className}><span className="u-btn">Add to record</span><span className="u-btn ghost">Edit</span></div>
       </div>
@@ -156,7 +156,7 @@ export function Schedule() {
           <div className="seg" role="group" aria-label="Show">{['All', 'Dr. Deshpande', 'Dr. Kulkarni'].map((t, i) => <button key={t} type="button" aria-pressed={who === i - 1} onClick={() => setWho(i - 1)}>{i > 0 && <i className={'dr' + i} />}{t}</button>)}</div></div>
         <div className="wk">
           {['9 AM', '10 AM', '11 AM', '12 PM', '1 PM'].map((h, i) => <span className="hr" key={h} style={{ top: i * 20 + '%' }}>{h}</span>)}
-          <i className="nowline" aria-hidden="true" />
+          <i className="nowline" aria-hidden="true"><b>Now</b></i>
           <ul>{list.map(([at, len, col, name, dr, st]) => <li key={name} className={'dr' + (dr + 1) + ' ' + st} style={{ top: at * 20 + '%', height: `calc(${len * 20}% - .25em)`, ...(who < 0 ? { left: col * 50 + '%', width: 'calc(50% - .4em)' } : { left: 0, width: '100%' }) }}><span>{name}</span>{st === 'now' && <em>In consultation</em>}</li>)}</ul>
         </div>
       </div>
@@ -182,12 +182,12 @@ export function Advisor() {
 }
 
 export function Stock() {
-  const rows = [['Nitrile gloves, M', 'Batch G-2207', 78, '26 days left', ''], ['Lignocaine 2%', 'Expires Nov 2027', 46, '14 days left', ''], ['Composite A2', 'Batch C-118', 14, '4 days left', 'low'], ['Pulsatilla 30C', 'Globules', 9, '3 days left', 'low']]
+  const rows = [['Nitrile gloves, M', 'Batch G-2207', 78, '26 days left', ''], ['Lignocaine 2%', 'Expires Nov 2027', 46, '14 days left', ''], ['Composite A2', 'Batch C-118', 14, 'Low, 4 days left', 'low'], ['Pulsatilla 30C', 'Globules', 9, 'Low, 3 days left', 'low']]
   return (
     <div className="u demo d-stock" role="img" aria-label="Stock list with days left for each item. Two items are low. Sample data.">
       <div className="u-card" aria-hidden="true">
         <div className="u-row between"><p className="u-h">Inventory</p><span className="u-btn soft"><Icon n="scan" s={1.1} />Add from bill</span></div>
-        {rows.map((r) => <div className={'st ' + r[4]} key={r[0]}><div className="u-row between"><strong>{r[0]}</strong><em>{r[3]}</em></div><span className="bar"><i style={{ width: r[2] + '%' }} /></span><small>{r[1]}</small></div>)}
+        {rows.map((r) => <div className={'st ' + r[4]} key={r[0]}><div className="u-row between"><strong>{r[0]}</strong><em>{r[3]}</em></div><span className="bar"><i style={{ width: r[2] + '%' }} /></span><small>{r[1].split(/([A-Z]-\d+)/).map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x))}</small></div>)}
       </div>
     </div>
   )
@@ -257,7 +257,7 @@ export function Curo() {
       </div>
       <div className="cu-asks" role="group" aria-label="Try asking Curo">
         <p>Try one</p>
-        {ASKS.map((x, i) => <button key={x.say} type="button" className={st !== 'rest' && ask === i ? 'on' : ''} onClick={() => run(i)}><Icon n="mic" /><span>“{x.say}”</span></button>)}
+        {ASKS.map((x, i) => <button key={x.say} type="button" className={'hl' + (st !== 'rest' && ask === i ? ' on' : '')} onClick={() => run(i)}><Icon n="mic" /><span className="hangq">“{x.say}”</span></button>)}
       </div>
     </div>
   )

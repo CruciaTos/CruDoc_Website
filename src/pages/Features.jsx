@@ -17,7 +17,7 @@ export function FeaturesIndex() {
         return (
           <section className={tone('fog')} key={g.name}><div className={'wrap fgroup' + (Demo ? ' duo' : '') + (i === 2 ? ' flip' : '')}>
             {Demo && <div className={'panel stagep ' + tint('ink')}><Demo /></div>}
-            <div className="ix"><div><h2 className="h3">{g.name}</h2><p className="sub">{say[i]}</p></div><ul>{g.slugs.map((s) => <li key={s}><a href={'/features/' + s}><App n={s} /><strong>{FEATURES[s].name}</strong><span>{FEATURES[s].line}</span><Icon n="arrow" /></a></li>)}</ul></div>
+            <div className="ix"><div><h2 className="h3">{g.name}</h2><p className="sub">{say[i]}</p></div><ul>{g.slugs.map((s) => <li key={s}><a className="hl" href={'/features/' + s}><App n={s} /><strong>{FEATURES[s].name}</strong><span>{FEATURES[s].line}</span><Icon n="arrow" /></a></li>)}</ul></div>
           </div></section>
         )
       })}

@@ -15,7 +15,7 @@ const S = {
   scan: <div className="paper"><span className="corners"><i /><i /><i /><i /></span><p>रुग्ण: सुनीता जोशी</p><p>डोकेदुखी, ३ दिवस</p><p>उन्हात जास्त त्रास</p><p>BP 124/80</p></div>,
   billing: <div className="mi-c mi-p"><span className="mi-i h-green"><Icon n="check" s={1.7} w={2.6} /></span><strong>₹1,400</strong><small>Received by UPI</small><p><span>Consultation</span><b>₹600</b></p><p><span>Follow-up</span><b>₹800</b></p></div>,
   insights: <div className="mi-c"><Line i="clock" c="h-amber" t="A free slot at 5 pm" s="Three could come sooner" /><Line i="rupee" c="h-coral" t="₹1,400 unpaid" s="For 34 days" /><Line i="box" c="h-green" t="Package ends in 6 days" s="3 sessions left" /></div>,
-  inventory: <div className="mi-c"><Bar t="Nitrile gloves, M" w={78} c="green" d="26 days" /><Bar t="Lignocaine 2%" w={46} c="amber" d="14 days" /><Bar t="Composite A2" w={14} c="coral" d="4 days" /></div>,
+  inventory: <div className="mi-c"><Bar t="Nitrile gloves, M" w={78} c="green" d="26 days" /><Bar t="Lignocaine 2%" w={46} c="amber" d="14 days" /><Bar t="Composite A2" w={14} c="coral" d="Low, 4 days" /></div>,
   team: <div className="mi-c"><Line i="people" c="h-blue" t="Doctor" s="Records and prescriptions" /><Line i="calendar" c="h-cyan" t="Receptionist" s="Schedule and payments" /><Line i="rupee" c="h-amber" t="Accountant" s="Payments and expenses" /></div>,
   dental: <div className="mi-t"><Chart marks={{ 16: 'decay', 13: 'crown', 24: 'implant', 26: 'root' }} label="" /></div>,
   physiotherapy: <img className="mi-m" src="/media/body/00.webp" width="410" height="855" alt="" loading="lazy" />,

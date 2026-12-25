@@ -17,7 +17,7 @@ export function Perio() {
         <div className="pc">
           {[34, 35, 36, 37, 38].map((t) => {
             const v = t === 34 ? [2, 1, 2] : cells[t]
-            return <div key={t} className={t === cur ? 'on' : ''}><b>{t}</b>{[0, 1, 2].map((i) => <span key={i} className={v && v[i] > 3 ? 'deep' : ''}>{v ? v[i] : '·'}</span>)}<i className={t === 36 && n > 2 ? 'bleed' : ''} /></div>
+            return <div key={t} className={t === cur ? 'on' : ''}><b>{t}</b>{[0, 1, 2].map((i) => <span key={i} className={v && v[i] > 3 ? 'deep' : ''}>{v ? v[i] : '·'}</span>)}<i className={t === 36 && n > 2 ? 'bleed' : ''}>{t === 36 && n > 2 && 'Bleeds'}</i></div>
           })}
         </div>
         <div className={'pc-r ' + at(n, 5).className}><div><small>Suggested stage</small><b>II</b></div><div><small>Bleeding</small><b>1 site</b></div><div><small>Deepest pocket</small><b>5 mm</b></div></div>
@@ -112,7 +112,7 @@ export function Weigh() {
     <div className="u weigh"><div className="u-card">
       <div className="u-row between"><p className="u-h">From the case</p><small>Sunita Joshi</small></div>
       {SAID.map(([q, ch, rub], i) => (
-        <div className="wg" key={rub}><p>{q}</p><strong><small>{ch}</small> {rub}</strong>
+        <div className="wg" key={rub}><p className="hangq">{q}</p><strong><small>{ch}</small> {rub}</strong>
           <div className="u-chips" role="group" aria-label={'Weight for ' + rub}>{['Normal', 'Important', 'Characteristic'].map((t, k) => <button key={t} type="button" className="u-chip" aria-pressed={w[i] === k + 1} onClick={() => setW(w.map((v, n) => (n === i ? k + 1 : v)))}>{t}</button>)}</div></div>
       ))}
     </div></div>

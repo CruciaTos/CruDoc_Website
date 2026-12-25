@@ -26,7 +26,7 @@ export const Mark = () => <span className="mark" aria-hidden="true"><Icon n="plu
 
 export function Dashboard({ sp }) {
   const c = CLINIC[sp]
-  const nav = [['Today'], ['grid', 'Dashboard', 1], ['calendar', 'Schedule', 0, '2'], ['tasks', 'Tasks'], ['Patients'], ['people', 'Patients'], [c.tool[0], c.tool[1]], ['mic', 'Scribe'], ['folder', 'Files'], ['Clinic'], ['box', 'Inventory'], ['rupee', 'Revenue'], ['megaphone', 'Campaigns']]
+  const nav = [['Today'], ['grid', 'Dashboard', 1], ['calendar', 'Schedule', 0, '2 waiting'], ['tasks', 'Tasks'], ['Patients'], ['people', 'Patients'], [c.tool[0], c.tool[1]], ['mic', 'Scribe'], ['folder', 'Files'], ['Clinic'], ['box', 'Inventory'], ['rupee', 'Revenue'], ['megaphone', 'Campaigns']]
   const bars = [62, 55, 84, 4, 78, 78, 68]
   return (
     <div className="u dash" role="img" aria-label={`The CruDoc dashboard for a ${c.label.toLowerCase()}, with the next patient, today’s schedule and the day’s collections. Sample data.`}>
