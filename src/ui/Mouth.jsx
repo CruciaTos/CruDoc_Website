@@ -1,13 +1,30 @@
-import { useState } from 'react'
-import Frames from './Frames.jsx'
+import { useEffect, useRef, useState } from 'react'
 import Icon from './Icon.jsx'
 
-// The app's 3D mouth, built from CruDoc's own formula teeth and rendered in the app's viewer. The app calls these gum styles Solid and Glass.
+// The app's 3D mouth, built from CruDoc's own formula teeth. The app calls these gum styles Solid and Glass.
+// A still picture stands in until the live model is ready, and stays where 3D cannot run.
 export function Mouth() {
   const [gum, setGum] = useState('solid')
+  const [live, setLive] = useState(null)
+  const box = useRef(null)
+  const cv = useRef(null)
+
+  useEffect(() => {
+    let dead = false, made = null
+    import('../mouth3d/viewer.js')
+      .then((v) => (dead ? null : v.start(box.current, cv.current, 'solid')))
+      .then((m) => { if (dead) m?.dispose(); else { made = m; setLive(m) } })
+      .catch((e) => console.warn('3D mouth not shown:', e.message))
+    return () => { dead = true; made?.dispose() }
+  }, [])
+  useEffect(() => { live?.setGum(gum) }, [live, gum])
+
   return (
     <div className="mouth">
-      <Frames dir={'mouth/turn-' + gum} count={121} w={900} h={726} mode="drag" sweep={60} eager alt="A 3D model of the mouth" />
+      <div ref={box} className={'frames drag' + (live ? ' ready' : '')} style={{ aspectRatio: '900/726' }} tabIndex={0} role="slider" aria-label="A 3D model of the mouth" aria-valuemin={-60} aria-valuemax={60} aria-valuenow={0} aria-valuetext="Facing forward">
+        <img src={`/media/mouth/still-${gum}.webp`} width="900" height="726" alt="" draggable="false" />
+        <canvas ref={cv} aria-hidden="true" />
+      </div>
       <div className="mouth-c">
         <div className="pick" role="group" aria-label="Gums">
           {[['solid', 'Gums'], ['glass', 'Roots']].map(([k, t]) => <button key={k} type="button" aria-pressed={gum === k} onClick={() => setGum(k)}>{t}</button>)}
