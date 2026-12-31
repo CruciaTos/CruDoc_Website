@@ -13,25 +13,16 @@
 .deep .again, .deep .t-lab { color: #fff; fill: #fff; }
 .deep .cd-note { color: var(--g50); }
 
-/* One day: the sky follows the clock. */
-.t-h0 { --bg: #ffeadb; --blue: #1e389e; } .t-h1 { --bg: #dcecff; } .t-h2 { --bg: #b9daff; } .t-h3 { --bg: #ffeec9; }
-.t-h4 { --bg: #16203f; --ink2: #ebeaf2; --blue: #ffe3d0; } .t-h5 { --bg: #0a1640; --ink2: #b9c2dc; }
+/* One day: the sky follows the clock. Its live colours come from ui/Day.jsx; these are the resting ones, for the text and the browser bar. */
+.t-h0, .t-h1, .t-h2, .t-h3 { --blue: var(--b800); }
+.t-h0 { --bg: #ffdcc7; } .t-h1 { --bg: #cfe5ff; } .t-h2 { --bg: #badbff; } .t-h3 { --bg: #ffe7b5; }
+.t-h4, .t-h5 { --ink2: #c9cfe0; --blue: var(--b300); } .t-h4 { --bg: #2c2454; } .t-h5 { --bg: #0b1330; }
 .t-h4.eve .u { --s: #162243; --in: #24335a; --sf: #2d3e6b; --l2: #c4cde2; --l3: #a6b3d0; }
 .t-h5.eve .u { --s: #0f1a3a; --in: #1c2a52; --sf: #253668; --l2: #b8c3dc; --l3: #99a8c9; }
-.daywrap { position: relative; } .skies { position: absolute; inset: 0; pointer-events: none; } .sky { position: sticky; top: 0; height: 100lvh; isolation: isolate; overflow: hidden; }
-.sky > i { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s; mix-blend-mode: plus-lighter; } /* plus-lighter: two skies fade as one picture, with no dip in the middle */
-.sky > .on { opacity: 1; }
-.sky > :nth-child(1) { background: linear-gradient(180deg, #f5f5f7, #f6f4f4, #f8f1ee, #fbede4, #fde9da, #ffe4d0, #ffdec4, #ffd6b5, #ffcea7, #ffc69c, #ffbd92, #ffb58a, #ffb186); }
-.sky > :nth-child(2) { background: linear-gradient(180deg, #a9d2ff, #acd3ff, #b2d7ff, #bcdcff, #c7e2ff, #d1e7ff, #daebff, #e2eefd, #eaf0f8, #f1f2f3, #f8f4ed, #fdf5ea, #fff5e8); }
-.sky > :nth-child(3) { background: linear-gradient(180deg, #8ac3ff, #8cc4ff, #91c6ff, #99caff, #a2ceff, #abd3ff, #b5d8ff, #bddcff, #c7e1ff, #d2e8ff, #ddeeff, #e5f2ff, #e8f4ff); }
-.sky > :nth-child(4) { background: linear-gradient(180deg, #c9e0f7, #cde1f5, #d6e5f0, #e2e9e8, #efedde, #faefd3, #ffefc8, #ffebbb, #ffe5aa, #ffdd99, #ffd689, #ffd17d, #ffcf78); }
-.sky > :nth-child(5) { background: linear-gradient(180deg, #101b3f, #121d41, #172146, #1e274c, #262d54, #2e335a, #3d385c, #523c58, #683f53, #7b414d, #904343, #a34535, #ab452e); }
-.sky > :nth-child(6) { background: linear-gradient(180deg, #0c1a4d, #0c1a4c, #0b1848, #0a1743, #09143c, #081235, #070f2d, #050c26, #03071b, #01030c, #000002, #000000, #000000); }
-.sky > b { position: absolute; width: 17vmin; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: #fff; transition: left 1.6s var(--out), top 1.6s var(--out), scale 1.6s var(--out), opacity 1s; }
-.t-h0 .sky > b { left: 8%; top: 92%; } .t-h1 .sky > b { left: 20%; top: 24%; } .t-h2 .sky > b { left: 30%; top: 14%; } .t-h3 .sky > b { left: 36%; top: 17%; }
-.t-h4 .sky > b { left: 26%; top: 101%; scale: 2.2; background: #ffc27a; }
-.t-h5 .sky > b { left: 46%; top: 15%; scale: .5; }
-@media (max-width: 860px) { .sky > b { display: none; } }
+.nav[class*=t-h] { background: var(--sky, var(--bg)); transition: color .5s; } /* one flat colour with the sky, so there is no edge under the header */
+.daywrap { position: relative; } .skies { position: absolute; inset: 0; pointer-events: none; } .sky { position: sticky; top: 0; height: 100lvh; overflow: hidden; }
+.ground { position: absolute; inset: 68svh 0 0; }
+.stars { position: absolute; inset: 0; width: 100%; height: 100%; fill: #fff; opacity: 0; transition: opacity 1s; } .t-h5 .stars { opacity: .75; }
 
 /* Tiles */
 .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 6vw, 88px); border-bottom: 1px solid var(--line); }

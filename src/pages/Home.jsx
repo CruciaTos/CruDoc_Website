@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { ORDER, FEATURES } from '../content/features.js'
 import { FAQ, GUARD, SECURITY, SPECIALITIES } from '../content/site.js'
 import { clamp, reduced, useScroll } from '../motion.js'
 import { Closing, Credit, Faq, FeatureTiles, Go, Tiles } from '../ui/Bits.jsx'
-import { Call, Close, Curo, Pay, Remind, Scan, Scribe } from '../ui/Demos.jsx'
+import Day from '../ui/Day.jsx'
+import { Curo } from '../ui/Demos.jsx'
 import { Body } from '../ui/Live.jsx'
 import Icon from '../ui/Icon.jsx'
 import Repertory from '../ui/Repertory.jsx'
@@ -60,46 +61,11 @@ function Specialities() {
   )
 }
 
-const DAY = [
-  ['08:40', 'The first call comes before you open.', 'The AI receptionist answers, offers a time that is really free and books the visit.', Call, 'ai-receptionist'],
-  ['10:20', 'You talk. The note is waiting.', 'With the patient’s consent, CruDoc listens and drafts the note. You check it and add it.', Scribe, 'scribe'],
-  ['12:10', 'An old page becomes a record.', 'Photograph a handwritten note, in English, Hindi or Marathi, and file it with the patient.', Scan, 'scan'],
-  ['13:15', 'Paid before they leave.', 'A UPI code for the exact amount. The money goes straight to your clinic.', Pay, 'billing'],
-  ['18:00', 'Tomorrow’s patients already know.', 'Reminders go out on their own at six, on WhatsApp or email.', Remind, 'reminders'],
-  ['20:00', 'The day closes in one look.', 'What came in, what is still due and who is coming tomorrow.', Close, 'billing'],
-]
-function Day() {
-  const [i, setI] = useState(0)
-  const last = useRef(0)
-  const ref = useScroll((el) => {
-    let k = 0
-    el.querySelectorAll('.mo').forEach((m, n) => { if (m.getBoundingClientRect().top < innerHeight * 0.55) k = n })
-    if (k !== last.current) { last.current = k; setI(k) }
-  })
+function AskCuro() {
   return (
-    <>
-    <div className={`daywrap tone t-h${i}` + (i > 3 ? ' deep eve' : '')}>
-      <div className="skies" aria-hidden="true"><div className="sky">{DAY.map((d, n) => <i key={d[0]} className={n === i ? 'on' : ''} />)}<b /></div></div>
-      <section id="day" className="wrap day" ref={ref}>
-        <header><h2 className="h2">One day at the clinic.</h2><p className="lead">Six moments when CruDoc takes something off your hands.</p></header>
-        <div className="day-g">
-          <div className="clock" aria-hidden="true"><div><time>{DAY[i][0]}</time><ol>{DAY.map((d, n) => <li key={d[0]} className={n === i ? 'on' : n < i ? 'was' : ''}>{d[0]}</li>)}</ol></div></div>
-          <div>
-            {DAY.map(([t, h, p, Demo, slug]) => (
-              <article className="mo" key={t}>
-                <time className="mo-t">{t}</time>
-                <h3 className="h3">{h}</h3><p className="sub">{p} <a href={'/features/' + slug}>{FEATURES[slug].name}</a></p>
-                <Demo />
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
     <div className={tone('night')}>
       <section className="wrap curo-s"><header><h2 className="h2">Ask Curo. It does the tapping.</h2><p className="lead">Hold, say what you need and check it. Instant response, under 0.4 seconds.</p></header><Curo /><Go to="/features/voice">More about Curo</Go></section>
     </div>
-    </>
   )
 }
 
@@ -110,6 +76,7 @@ export default function Home() {
       <Statement />
       <Specialities />
       <Day />
+      <AskCuro />
       <section className={tone('ink')}><div className="sec wrap">
         <h2 className="h2 mb">Records stay with your clinic.</h2>
         <Tiles items={[0, 1, 2, 5, 7, 9].map((n) => SECURITY[n])} apps={[0, 1, 2, 5, 7, 9].map((n) => GUARD[n])} />
