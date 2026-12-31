@@ -1,12 +1,30 @@
 // How the app's body viewer shades muscle, bone and ligament (FRAGMENT) and bends them into a movement (POSED).
 // Both are from assets/body_viewer/app.js.
+import * as THREE from 'three'
+
+// Muscles lie over one another, and colouring them is the costly part. So the shape is laid down first, by depth
+// alone, and then only what is in front gets coloured. The sheet over the abs is cut away in that first pass.
+const SHAPE = 'precision highp float;precision highp int;flat in uvec4 vS;in float vT;out vec4 o;void main(){if((int(vS.a)&15)==4&&vT>.72)discard;o=vec4(0.);}'
+
+export function surface(geometry, vertexShader, uniforms) {
+  const pass = (fragmentShader, more) => {
+    // both passes must put every corner at exactly the same depth
+    const mesh = new THREE.Mesh(geometry, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: 'invariant gl_Position;\n' + vertexShader, fragmentShader, uniforms, ...more }))
+    mesh.frustumCulled = false
+    return mesh
+  }
+  const shape = pass(SHAPE, { colorWrite: false })
+  shape.renderOrder = -1
+  return [shape, pass(FRAGMENT, { depthFunc: THREE.EqualDepth, depthWrite: false })]
+}
+
 export const FRAGMENT = `precision highp float;uniform mat4 viewMatrix;precision highp int;precision highp sampler3D;uniform sampler3D uN;uniform vec4 uSpot[8],uSpotI[8];uniform float uTime,uFocus,uDim,uBones,uDeep,uFast;
 in vec3 vW,vV,vN,vF;in vec4 vQ;in float vT,vAO,vAO2;flat in uvec4 vS;flat in float vP;out vec4 o;vec3 tone(vec3 c){c*=.92;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
 vec3 qr(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 float lic(vec3 p,vec3 d,float f,float st){float s=0.;for(int k=-3;k<=3;k++)s+=texture(uN,(p+d*float(k)*st)*f).r;return clamp((s/7.-.5)*2.4+.5,0.,1.);}
 vec3 L(float a,float b,float c){return pow(vec3(a,b,c)/255.,vec3(2.2));}
 void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 v=normalize(-vV),d=normalize(vF+1e-5);int k=int(vS.a)&15;
-if(k==4){if(vT>.72)discard;k=0;}
+if(k==4)k=0;
 float h=fract(sin(vP*12.9898)*43758.5453);
  float fw=length(fwidth(vW)),near=1.-smoothstep(.0006,.0026,fw);float ao=k==0?mix(vAO,vAO2,uDeep):mix(vAO,vAO2,max(.75,max(uBones,uFocus)));
  vec3 c;float bump=0.,gloss,aniso=0.,gb=0.;vec3 wn=normalize(cross(dFdx(vW),dFdy(vW))),bw=normalize(cross(wn,d)+1e-6);vec4 Qn=normalize(vQ);

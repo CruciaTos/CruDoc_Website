@@ -1,6 +1,6 @@
 // The body: the app's own model and shading, standing at rest, muscles outward.
 import * as THREE from 'three'
-import { FRAGMENT } from './bodyShader.js'
+import { surface } from './bodyShader.js'
 import { load } from './turn.js'
 
 const VERTEX = `precision highp float;precision highp int;
@@ -62,12 +62,10 @@ function shadow() {
 export default async function body(renderer) {
   const { g, lo, sc } = await geometry()
   const noise = grain()
-  const material = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: FRAGMENT, uniforms: { uLo: { value: new THREE.Vector3(...lo) }, uSc: { value: sc }, uN: { value: noise }, uDeep: { value: 0.3 } } })
-  const mesh = new THREE.Mesh(g, material)
-  mesh.frustumCulled = false
+  const figure = surface(g, VERTEX, { uLo: { value: new THREE.Vector3(...lo) }, uSc: { value: sc }, uN: { value: noise }, uDeep: { value: 0.3 } })
   const floor = shadow()
   const scene = new THREE.Scene()
-  scene.add(floor.mesh, mesh)
+  scene.add(floor.mesh, ...figure)
 
   // the same view and crop the still picture was taken with
   const far = 5.126

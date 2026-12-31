@@ -2,7 +2,7 @@
 // pose(u) blends the two snapshots either side of u (0 to 1), so the movement has no steps in it.
 import * as THREE from 'three'
 import { grain } from './body.js'
-import { FRAGMENT, POSED } from './bodyShader.js'
+import { POSED, surface } from './bodyShader.js'
 import { load } from './turn.js'
 
 const ROW = 2048
@@ -69,10 +69,8 @@ export default async function squat() {
     uSt: { value: state }, uRig: { value: rig }, uMus: { value: mus }, uN: { value: noise }, uPosed: { value: 1 }, uPass: { value: 1 }, uPull: { value: 0 },
     uLo: { value: new THREE.Vector3(...head.lo) }, uSc: { value: head.sc }, uDeep: { value: head.deep },
   }
-  const mesh = new THREE.Mesh(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: POSED, fragmentShader: FRAGMENT, uniforms }))
-  mesh.frustumCulled = false
   const scene = new THREE.Scene()
-  scene.add(mesh)
+  scene.add(...surface(g, POSED, uniforms))
 
   // the app's own camera for this exercise, cropped to the box the still pictures use
   const camera = new THREE.Camera()
