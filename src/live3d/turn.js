@@ -108,7 +108,8 @@ export async function turn(box, canvas, model, sweep) {
 
 
   const sizes = new ResizeObserver(size)
-  const views = new IntersectionObserver(([e]) => { seen = e.isIntersecting; last = 0; if (seen) { dirty = true; wake() } })
+  // a model that is mostly scrolled away rests, so it takes nothing from what is being looked at
+  const views = new IntersectionObserver(([e]) => { seen = e.intersectionRatio >= 0.3; last = 0; if (seen) { dirty = true; wake() } }, { threshold: [0, 0.3] })
   renderer.setPixelRatio(ratio)
   renderer.setSize(box.clientWidth, box.clientHeight, false)
   view(0)

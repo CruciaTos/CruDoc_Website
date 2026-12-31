@@ -43,7 +43,7 @@ export function Squat() {
     const r = el.getBoundingClientRect()
     return clamp((innerHeight * 0.85 - r.top) / (innerHeight * 0.75 + r.height * 0.35))
   }
-  const box = useScroll(() => made.current?.wake())
+  const box = useScroll(() => made.current?.show())
   const [calm, setCalm] = useState(false)
 
   useEffect(() => {
@@ -55,10 +55,10 @@ export function Squat() {
       const it = await follow(box.current, cv.current, m.default, () => where(box.current))
       if (dead) return it.dispose()
       made.current = it
-      it.wake()
+      it.show()
       setLive(it)
     }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); start().catch((err) => console.warn('3D not shown:', err.message)) } }, { rootMargin: '400px' })
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); start().catch((err) => console.warn('3D not shown:', err.message)) } }, { rootMargin: '900px' })
     io.observe(box.current)
     return () => { dead = true; io.disconnect(); made.current?.dispose(); made.current = null }
   }, [])
