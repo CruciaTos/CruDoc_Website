@@ -200,12 +200,12 @@ button.u-btn.ghost:hover { background: var(--bd); color: var(--l); }
 /* Tooth chart */
 .chartdemo { display: grid; grid-template-columns: var(--flip); gap: clamp(20px, 4vw, 64px); align-items: center; }
 .teeth { width: 100%; max-height: 660px; }
-.t-o { fill: #fff; stroke: #b7c6cf; stroke-width: 1.3; transition: fill .3s, stroke .3s; } .t-g { fill: none; stroke: #cfd4df; stroke-width: 1.2; stroke-linecap: round; }
-.t-n { font: 500 13px 'Geist Variable', sans-serif; text-anchor: middle; fill: var(--s700); } .t-lab { font: 500 14px 'Geist Variable', sans-serif; text-anchor: middle; fill: var(--s600); }
-.live .t { cursor: pointer; } .live .t:hover .t-o { fill: var(--b100); } .live .t:focus { outline: none; } .live .t:focus-visible .t-o { stroke: var(--acc); stroke-width: 4; }
+.t-o { fill: transparent; mix-blend-mode: multiply; transition: fill .3s; }
+.t-n { font: 600 12px 'Geist Variable', sans-serif; text-anchor: middle; fill: #10141c; stroke: rgba(255, 255, 255, .85); stroke-width: 2.6; stroke-linejoin: round; paint-order: stroke; } .t-lab { font: 500 14px 'Geist Variable', sans-serif; text-anchor: middle; fill: var(--s600); }
+.live .t { cursor: pointer; } .live .t:hover .t-o { fill: var(--b100); } .live .t:focus { outline: none; } .live .t:focus-visible .t-r { stroke: var(--acc); stroke-width: 4; }
 .t.decay { --tone: #ffb057; } .t.root { --tone: #ff9e91; } .t.crown { --tone: #9ab7ff; } .t.implant { --tone: #8fd6cf; }
-.t.decay .t-o, .t.root .t-o, .t.crown .t-o, .t.implant .t-o { fill: var(--tone); stroke: rgba(15, 23, 42, .35); } .t.decay .t-g, .t.root .t-g, .t.crown .t-g, .t.implant .t-g { stroke: rgba(15, 23, 42, .22); }
-.t.sel .t-o { stroke: var(--acc); stroke-width: 3.4; }
+.t.decay .t-o, .t.root .t-o, .t.crown .t-o, .t.implant .t-o { fill: var(--tone); }
+.t-r { fill: none; } .t.sel .t-r { stroke: var(--acc); stroke-width: 3.4; }
 .u-chip.decay { --tone: #f59a1b; } .u-chip.root { --tone: #f0675a; } .u-chip.crown { --tone: #5c83f7; } .u-chip.implant { --tone: #3bb1a5; }
 .cd-side { display: grid; gap: 14px; } .cd-pick .u-h { font-size: 1.5em; } .cd-pick .u-chips { margin-bottom: 0; }
 .cd-plan ul { margin: .9em 0 0; min-height: 5.9em; } .cd-plan li { display: grid; grid-template-columns: 2.4em 1fr auto; padding: .72em 0; border-top: 1px solid var(--sep); } .cd-plan li b { font-weight: 550; } .cd-plan li em { font-style: normal; font-variant-numeric: tabular-nums; } .cd-plan .cd-none { display: block; color: var(--l2); }

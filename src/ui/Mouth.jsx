@@ -7,7 +7,7 @@ export function Mouth() {
   const [gum, setGum] = useState('solid')
   return (
     <div className="mouth">
-      <Frames dir={'mouth/' + gum} count={25} w={900} h={726} mode="drag" sweep={60} eager alt="A 3D model of the mouth" />
+      <Frames dir={'mouth/turn-' + gum} count={121} w={900} h={726} mode="drag" sweep={60} eager alt="A 3D model of the mouth" />
       <div className="mouth-c">
         <div className="pick" role="group" aria-label="Gums">
           {[['solid', 'Gums'], ['glass', 'Roots']].map(([k, t]) => <button key={k} type="button" aria-pressed={gum === k} onClick={() => setGum(k)}>{t}</button>)}

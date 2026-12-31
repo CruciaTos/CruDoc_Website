@@ -13,11 +13,12 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
   const pos = useRef(first)
   const goal = useRef(first)
   const raf = useRef(0)
-  const way = useRef(1)
   const drag = useRef(null)
+  const shown = useRef(null)
   const wrap = (i) => (sweep || mode === 'scroll' ? clamp(i, 0, count - 1) : ((i % count) + count) % count)
   const [ready, setReady] = useState(false)
   const [used, setUsed] = useState(false)
+  const [full, setFull] = useState('') // the folder whose pictures have all arrived
 
   const near = (i) => {
     for (let d = 0; d < count; d++) { const im = imgs.current[(i + d) % count] || imgs.current[(i - d + count) % count]; if (im) return im }
@@ -27,7 +28,8 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
     pos.current = p
     const x = cv.current?.getContext('2d')
     const im = near(wrap(Math.round(p)))
-    if (!im || !x) return
+    if (!im || !x || im === shown.current) return
+    shown.current = im
     x.clearRect(0, 0, w, h)
     x.drawImage(im, 0, 0, w, h)
   }
@@ -78,7 +80,8 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
       setReady(true)
       dispatchEvent(new Event('resize'))
       const rest = all.filter((i) => i % 4)
-      while (rest.length && !dead) await Promise.all(rest.splice(0, 4).map(get))
+      while (rest.length && !dead) await Promise.all(rest.splice(0, 8).map(get))
+      if (!dead) setFull(dir)
     }
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); load() } }, { rootMargin: '250px' })
     io.observe(box.current)
@@ -87,24 +90,25 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
 
   // A slow first turn tells people it can be moved; it stops for good at the first touch.
   useEffect(() => {
-    if (mode !== 'drag' || !ready || used || reduced()) return
+    // A swept model waits for every picture, so its first turn never jumps.
+    if (mode !== 'drag' || !ready || used || reduced() || (sweep && full !== dir)) return
     let id = 0, last = 0, on = false
+    let angle = sweep ? Math.asin(clamp(pos.current / first - 1, -1, 1)) : 0
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting })
     io.observe(box.current)
-    // About seven and a half pictures a second.
+    // A swept model swings like a pendulum, easing into each end. Others go round at about seven and a half pictures a second.
     const loop = (t) => {
-      const by = Math.min(t - (last || t), 50) / 130
+      const ms = Math.min(t - (last || t), 50)
       last = t
       if (on) {
-        let p = pos.current + by * way.current
-        if (sweep && (p < 0 || p > count - 1)) { way.current *= -1; p = clamp(p, 0, count - 1) }
-        draw(sweep ? p : p % count)
+        if (sweep) { angle += ms / 2000; draw(first + first * Math.sin(angle)) }
+        else draw((pos.current + ms / 130) % count)
       }
       id = requestAnimationFrame(loop)
     }
     id = requestAnimationFrame(loop)
     return () => { cancelAnimationFrame(id); io.disconnect() }
-  }, [mode, ready, used])
+  }, [mode, ready, used, full])
 
   const handlers = mode === 'drag' ? {
     onPointerDown: (e) => { if (!ready) return; setUsed(true); drag.current = { x: e.clientX, i: pos.current }; e.currentTarget.setPointerCapture(e.pointerId) },
@@ -112,7 +116,7 @@ export default function Frames({ dir, count, w, h, mode, alt, still = 0, sweep, 
     onPointerUp: () => { drag.current = null },
     onPointerCancel: () => { drag.current = null },
     onFocus: () => { if (ready) { setUsed(true); turn(pos.current) } },
-    onKeyDown: (e) => { const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, Home: -goal.current, End: count - 1 - goal.current }[e.key]; if (d !== undefined && ready) { e.preventDefault(); setUsed(true); turn(goal.current + d) } },
+    onKeyDown: (e) => { const by = sweep ? Math.round((count - 1) / 24) : 1; const d = { ArrowLeft: -by, ArrowDown: -by, ArrowRight: by, ArrowUp: by, Home: -goal.current, End: count - 1 - goal.current }[e.key]; if (d !== undefined && ready) { e.preventDefault(); setUsed(true); turn(goal.current + d) } },
     tabIndex: 0, role: 'slider', 'aria-label': alt, 'aria-valuemin': sweep ? -sweep : 0, 'aria-valuemax': sweep || 360, 'aria-valuenow': 0, 'aria-valuetext': 'Facing forward',
   } : { role: 'img', 'aria-label': alt }
 

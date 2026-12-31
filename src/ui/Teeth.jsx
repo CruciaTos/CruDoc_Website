@@ -1,60 +1,11 @@
-import { useMemo, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { glide } from '../motion.js'
+import { PICTURE, TEETH } from './teethShapes.js'
 
-// An original tooth chart drawn in code: average crown sizes in mm, placed along two arches, FDI numbering.
-const UP = { w: [8.5, 6.5, 7.6, 7.1, 6.8, 10.3, 9.8, 8.6], d: [7, 6.2, 8, 9, 9, 11.2, 10.8, 10] }
-const LO = { w: [5.4, 5.8, 6.8, 7, 7.2, 11, 10.5, 9.8], d: [6, 6.3, 7.6, 7.8, 8.3, 10.4, 10, 9.4] }
+// The app's 3D tooth chart picture with one outline per tooth, FDI numbering.
 const KIND = ['central incisor', 'lateral incisor', 'canine', 'first premolar', 'second premolar', 'first molar', 'second molar', 'third molar']
 const QUAD = { 1: 'Upper right', 2: 'Upper left', 3: 'Lower left', 4: 'Lower right' }
 export const toothName = (f) => `${QUAD[Math.floor(f / 10)]} ${KIND[(f % 10) - 1]}`
-
-const r1 = (n) => Math.round(n * 10) / 10
-
-// Rounded outline: molars are squarer, front teeth flatter on the cheek side.
-function outline(w, d, k) {
-  const e = k > 5 ? 3.3 : k > 3 ? 2.5 : 2.2
-  const pts = []
-  for (let i = 0; i < 28; i++) {
-    const t = (i / 28) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t)
-    let x = Math.sign(c) * Math.abs(c) ** (2 / e) * (w / 2)
-    const y = Math.sign(s) * Math.abs(s) ** (2 / e) * (d / 2)
-    if (k <= 3) x *= 1 - 0.3 * (y / d + 0.5) // narrower towards the tongue
-    pts.push([x, y])
-  }
-  let p = ''
-  pts.forEach(([x, y], i) => {
-    const [nx, ny] = pts[(i + 1) % 28]
-    p += (i ? 'Q' : `M${r1((pts[27][0] + x) / 2)} ${r1((pts[27][1] + y) / 2)}Q`) + `${r1(x)} ${r1(y)} ${r1((x + nx) / 2)} ${r1((y + ny) / 2)}`
-  })
-  return p + 'Z'
-}
-function grooves(w, d, k) {
-  if (k > 5) return `M${r1(-w * 0.26)} ${r1(-d * 0.06)}Q0 ${r1(d * 0.1)} ${r1(w * 0.26)} ${r1(-d * 0.06)}M0 ${r1(-d * 0.27)}Q${r1(w * 0.05)} 0 0 ${r1(d * 0.27)}`
-  if (k > 3) return `M${r1(-w * 0.2)} 0Q0 ${r1(d * 0.08)} ${r1(w * 0.2)} 0`
-  return `M${r1(-w * 0.26)} ${r1(-d * 0.16)}Q0 ${r1(-d * 0.28)} ${r1(w * 0.26)} ${r1(-d * 0.16)}`
-}
-
-function arch(size, upper, a, b, cy) {
-  const S = 6
-  const order = upper ? [18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28] : [48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38]
-  const curve = (t) => [-a * Math.cos(t), (upper ? -1 : 1) * b * Math.sin(t)]
-  const N = 1200, len = [0]
-  for (let i = 1; i <= N; i++) { const p = curve((Math.PI * (i - 1)) / N), q = curve((Math.PI * i) / N); len.push(len[i - 1] + Math.hypot(q[0] - p[0], q[1] - p[1])) }
-  const total = order.reduce((s, f) => s + size.w[(f % 10) - 1], 0)
-  let run = 0
-  return order.map((f) => {
-    const k = f % 10, w = size.w[k - 1], d = size.d[k - 1]
-    const mid = ((run + w / 2) / total) * len[N]
-    run += w
-    const i = Math.max(1, Math.min(N - 1, len.findIndex((l) => l >= mid)))
-    const t = (Math.PI * i) / N, [x, y] = curve(t)
-    const q = curve(t + 0.01), p = curve(t - 0.01)
-    let rot = (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI
-    if (!upper) rot += 180
-    const fit = len[N] / total
-    return { f, k, x: r1(x * S), y: r1(cy + y * S), rot: r1(rot), path: outline(w * S * fit * 0.94, d * S, k), g: grooves(w * S, d * S, k) }
-  })
-}
 
 export const CARE = {
   decay: { label: 'Decay', plan: 'Filling', fee: 1800 },
@@ -64,30 +15,31 @@ export const CARE = {
 }
 
 export function Chart({ marks, sel, onSel, label = 'Tooth chart' }) {
-  const teeth = useMemo(() => [...arch(UP, true, 28.5, 42, -22), ...arch(LO, false, 26.5, 39, 22)], [])
   const live = !!onSel
   // A tap picks the nearest tooth, so the small front teeth are easy to hit on a phone.
   const near = (e) => {
     const r = e.currentTarget.getBoundingClientRect(), k = Math.max(444 / r.width, 620 / r.height)
     const x = (e.clientX - r.left - r.width / 2) * k, y = (e.clientY - r.top - r.height / 2) * k - 6
-    const [t, d] = teeth.reduce((m, q) => { const n = Math.hypot(q.x - x, q.y - y); return n < m[1] ? [q, n] : m }, [null, 1e9])
+    const [t, d] = TEETH.reduce((m, q) => { const n = Math.hypot(q.x - x, q.y - y); return n < m[1] ? [q, n] : m }, [null, 1e9])
     if (d < 46) onSel(t.f)
   }
   return (
     <svg className={'teeth' + (live ? ' live' : '')} viewBox="-222 -316 444 620" role={live ? 'group' : 'img'} aria-label={label} onClick={live ? near : undefined}>
+      <image href="/media/chart/teeth-silver.webp" x={PICTURE.x} y={PICTURE.y} width={PICTURE.w} height={PICTURE.h} />
       <text x="0" y="-118" className="t-lab">Upper</text>
       <text x="0" y="126" className="t-lab">Lower</text>
-      <text x="-206" y="5" className="t-lab">R</text>
-      <text x="206" y="5" className="t-lab">L</text>
-      {teeth.map((t) => {
+      <text x="-206" y={PICTURE.mid + 5} className="t-lab">R</text>
+      <text x="206" y={PICTURE.mid + 5} className="t-lab">L</text>
+      {TEETH.map((t) => {
         const m = marks[t.f]
         return (
           <g
-            key={t.f} className={'t' + (m ? ' ' + m : '') + (sel === t.f ? ' sel' : '')} transform={`translate(${t.x} ${t.y})`}
+            key={t.f} className={'t' + (m ? ' ' + m : '') + (sel === t.f ? ' sel' : '')}
             {...(live ? { role: 'button', tabIndex: 0, 'aria-pressed': sel === t.f, 'aria-label': `Tooth ${t.f}, ${toothName(t.f)}${m ? ', ' + CARE[m].label : ''}`, onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSel(t.f) } } } : {})}
           >
-            <g transform={`rotate(${t.rot})`}><path className="t-o" d={t.path} /><path className="t-g" d={t.g} /></g>
-            <text y="4.5" className="t-n">{t.f}</text>
+            <path className="t-o" d={t.path} />
+            <path className="t-r" d={t.path} />
+            <text x={t.x} y={t.y + 4.5} className="t-n">{t.f}</text>
           </g>
         )
       })}
