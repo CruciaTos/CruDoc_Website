@@ -5,7 +5,7 @@ import { usePath } from './router.jsx'
 import { lock } from './motion.js'
 import Icon from './ui/Icon.jsx'
 import { Mark } from './ui/Screens.jsx'
-import { opening, tint, tone } from './ui/tone.js'
+import { tint, tone } from './ui/tone.js'
 
 export function Nav() {
   const path = usePath()
@@ -54,7 +54,7 @@ export function Nav() {
   const toggle = (e) => { keyed.current = e.detail === 0; setOpen(!open) }
   const left = (e) => { if (open && e.relatedTarget && !box.current.contains(e.relatedTarget)) setOpen(false) }
   return (
-    <header ref={box} onBlur={left} className={`nav ${look || tint(opening(path))}` + (open ? ' open' : '')}>
+    <header ref={box} onBlur={left} className={`nav ${look || tint('ink')}` + (open ? ' open' : '')}>
       <div className="wrap nav-in">
         <a className="logo" href="/" aria-label="CruDoc home" onClick={close}><Mark />CruDoc</a>
         <nav className="nav-l" aria-label="Main">
@@ -88,7 +88,7 @@ export function Footer() {
         <div><a className="logo" href="/" aria-label="CruDoc home"><Mark />CruDoc</a><p className="foot-a">For dental, physiotherapy and homeopathy clinics in India.</p></div>
         <div><h2>Product</h2><ul><li><a href="/features">All features</a></li>{SPECIALITIES.map((s) => <li key={s.slug}><a href={'/for/' + s.slug}>{s.name}</a></li>)}<li><a href="/security">Security</a></li></ul></div>
         <div><h2>Contact</h2><ul><li><a href="/start">Get started</a></li><li><a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a></li><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li><li><a href={'tel:' + SITE.phone.replace(/\s/g, '')}>{SITE.phone}</a></li></ul></div>
-        <div><h2>Legal</h2><ul><li><a href={SITE.privacy} target="_blank" rel="noreferrer">Privacy</a></li><li><a href={SITE.terms} target="_blank" rel="noreferrer">Terms</a></li><li><a href={SITE.deletion} target="_blank" rel="noreferrer">Delete your data</a></li><li><a href="/credits">Credits</a></li></ul></div>
+        <div><h2>Legal</h2><ul><li><a href={SITE.privacy} target="_blank" rel="noreferrer">Privacy</a></li><li><a href={SITE.terms} target="_blank" rel="noreferrer">Terms</a></li><li><a href={SITE.deletion} target="_blank" rel="noreferrer">Delete your data</a></li></ul></div>
       </div>
       <div className="foot-b"><span>© 2026 {SITE.company}</span><span>{SITE.address}</span></div>
     </div></footer>

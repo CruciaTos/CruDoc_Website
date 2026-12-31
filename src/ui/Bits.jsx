@@ -6,7 +6,6 @@ import { GLYPH, HUE, tint, tone } from './tone.js'
 // A flat colour icon, like the ones on a phone.
 export const App = ({ n, hue, glyph }) => <span className={'app h-' + (hue || HUE[n])} aria-hidden="true"><Icon n={glyph || GLYPH[n]} s={1} w={1.8} /></span>
 export const Go = ({ to, children }) => <a className="link" href={to}>{children}<Icon n="arrow" s={1.1} w={1.9} /></a>
-export const Credit = () => <p className="credit">3D anatomy: Z-Anatomy, BodyParts3D, CC BY-SA 4.0, modified. <a href="/credits">Credits</a></p>
 export function Faq({ items, title = 'Questions' }) {
   return (
     <section className={tone('fog')}><div className="sec wrap two">

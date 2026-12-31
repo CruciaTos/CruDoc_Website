@@ -3,12 +3,12 @@ import { FEATURES } from './content/features.js'
 import { META, SITE } from './content/site.js'
 import { FeaturePage, FeaturesIndex } from './pages/Features.jsx'
 import Home from './pages/Home.jsx'
-import { Credits, Missing, Security, Start } from './pages/Info.jsx'
+import { Missing, Security, Start } from './pages/Info.jsx'
 import { Dental, Homeo, Physio } from './pages/Speciality.jsx'
 import { Router, usePath } from './router.jsx'
 import { Footer, Nav } from './Shell.jsx'
 
-const PAGES = { '/': Home, '/features': FeaturesIndex, '/for/dental': Dental, '/for/physiotherapy': Physio, '/for/homeopathy': Homeo, '/security': Security, '/start': Start, '/credits': Credits }
+const PAGES = { '/': Home, '/features': FeaturesIndex, '/for/dental': Dental, '/for/physiotherapy': Physio, '/for/homeopathy': Homeo, '/security': Security, '/start': Start }
 // Addresses the earlier site used.
 export const MOVED = { '/for/physio': '/for/physiotherapy', '/for/homeo': '/for/homeopathy', '/contact': '/start', '/privacy': SITE.privacy, '/terms': SITE.terms }
 export const ROUTES = [...Object.keys(PAGES), ...Object.keys(FEATURES).map((s) => '/features/' + s)]

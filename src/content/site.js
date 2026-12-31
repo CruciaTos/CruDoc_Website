@@ -49,7 +49,6 @@ export const META = {
   '/features': ['Everything in CruDoc', 'Appointments, AI receptionist, scribe, WhatsApp, billing, inventory and more, in one place for your clinic.'],
   '/security': ['Security and patient data | CruDoc', 'How CruDoc looks after patient records: hosting in India, encryption, roles, an activity log and AI that waits for your approval.'],
   '/start': ['Get started with CruDoc', 'Tell us about your clinic and our team will help you set up CruDoc.'],
-  '/credits': ['Credits | CruDoc', 'Licences and credits for the open work used on this website.'],
   '/for/dental': ['CruDoc for dental clinics', 'FDI tooth charting, treatment plans, perio by voice, CBCT and DICOM viewing, lab cases and invoices for dental clinics.'],
   '/for/physiotherapy': ['CruDoc for physiotherapy clinics', 'A 3D body to chart on, over 180 moving exercises, home programmes, session packages and progress reports for physiotherapists.'],
   '/for/homeopathy': ['CruDoc for homeopathy clinics', 'Case taking, totality, repertorization, a 250-remedy materia medica, dose plans and remedy stock for homeopaths.'],

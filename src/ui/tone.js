@@ -7,5 +7,4 @@ export const tint = (t) => `t-${t}` + (DEEP.includes(t) ? ' deep' : '') + (t ===
 export const tone = (t) => 'tone ' + tint(t)
 
 export const HUE = { dental: 'blue', physiotherapy: 'coral', homeopathy: 'green', 'ai-receptionist': 'blue', appointments: 'coral', reminders: 'violet', whatsapp: 'green', scribe: 'cyan', voice: 'violet', scan: 'amber', billing: 'blue', insights: 'cyan', inventory: 'green', team: 'coral' }
-export const opening = (path) => (path === '/credits' ? 'fog' : 'ink')
 export const GLYPH = { dental: 'tooth', physiotherapy: 'body', homeopathy: 'leaf', 'ai-receptionist': 'phone', appointments: 'calendar', reminders: 'bell', whatsapp: 'chat', scribe: 'mic', voice: 'spark', scan: 'scan', billing: 'rupee', insights: 'tasks', inventory: 'box', team: 'people' }

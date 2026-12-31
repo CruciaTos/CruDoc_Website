@@ -1,4 +1,4 @@
-import { Closing, Credit, FeatureTiles, Tiles } from '../ui/Bits.jsx'
+import { Closing, FeatureTiles, Tiles } from '../ui/Bits.jsx'
 import { Body, Squat } from '../ui/Live.jsx'
 import Icon from '../ui/Icon.jsx'
 import Repertory from '../ui/Repertory.jsx'
@@ -51,14 +51,13 @@ export function Physio() {
       <section className={'phero ' + tone('ink')}><div className="wrap">
         <div className="phero-t"><h1 className="h1">Show them where it hurts.</h1><p className="lead">A 3D body on every patient’s page. Turn it, look beneath the surface, and mark the muscle, joint or nerve that needs work.</p><div className="cta"><a className="btn" href="/start">Get started</a></div></div>
         <div className="phero-b"><Body eager /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
-        <Credit />
       </div></section>
       <Side title="Over 180 exercises. Every one moves." text="Patients see how the movement is done and which muscles do the work. Pick from the library, set the sets and reps, and send the plan." cls={'panel p-squat ' + tint('ink')}><Squat /></Side>
       <div className={'wallband ' + tone('ink')}><div className="wrap"><h2 className="h3 mb-s">A few from the library</h2><Exercises items={EX} /></div>
       <section className="wrap kit"><h2 className="h2">They see the equipment too.</h2><p className="lead">Patients see how to hold it, where to stand and how it should move. When an exercise needs something, it says so.</p>
         <ul>{KIT.map(([s, t, w, h]) => <li key={s} style={{ flexGrow: w }}><img src={`/media/kit/${s}.webp`} width={w} height={h} alt="" loading="lazy" /><span>{t}</span></li>)}</ul>
         <p className="kit-m">Also resistance bands, dumbbells, kettlebells, ankle weights, foam rollers, wobble boards, steps, cones, walking frames and crutches.</p></section>
-      <Side flip title="See inside a treatment." text="29 treatments shown on the body in four steps, with a cut through the layers beneath. Plain words for the patient, clinical words for you."><Exercises items={TR} cls="six" /></Side><div className="wrap crd"><Credit /></div></div>
+      <Side flip title="See inside a treatment." text="29 treatments shown on the body in four steps, with a cut through the layers beneath. Plain words for the patient, clinical words for you."><Exercises items={TR} cls="six" /></Side></div>
       <section className={tone('fog') + ' band'}><div className="wrap side"><div className="side-t"><h2 className="h2">Bill the package once.</h2><p className="lead">Tick off each session in a tap. CruDoc tells you when a package is about to end, and when someone stops coming with sessions left.</p></div><div className="side-v"><Sessions /></div></div></section>
       <Side title="Their plan, on their phone." text="Send a private link by WhatsApp or email. The page shows the exercises and treatments from the session, with no surname, phone number or findings on it. You can turn it off at any time." cls={'panel p-link ' + tint('ink')}><PatientLink /></Side>
       <Also title="From first assessment to last session" items={[

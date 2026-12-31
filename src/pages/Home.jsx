@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ORDER, FEATURES } from '../content/features.js'
 import { FAQ, GUARD, SECURITY, SPECIALITIES } from '../content/site.js'
 import { clamp, reduced, useScroll } from '../motion.js'
-import { Closing, Credit, Faq, FeatureTiles, Go, Tiles } from '../ui/Bits.jsx'
+import { Closing, Faq, FeatureTiles, Go, Tiles } from '../ui/Bits.jsx'
 import Day from '../ui/Day.jsx'
 import { Curo } from '../ui/Demos.jsx'
 import { Body } from '../ui/Live.jsx'
@@ -49,7 +49,7 @@ function Specialities() {
       </article>
       <div className="spec-2">
         <article className={'panel p-phy ' + tint('ink')}>
-          <div className="panel-h"><h3 className="h3">Physiotherapy: show them where it hurts.</h3><p>A 3D body to turn, chart on and teach with.</p><Go to="/for/physiotherapy">See physiotherapy</Go><Credit /></div>
+          <div className="panel-h"><h3 className="h3">Physiotherapy: show them where it hurts.</h3><p>A 3D body to turn, chart on and teach with.</p><Go to="/for/physiotherapy">See physiotherapy</Go></div>
           <div className="phy-b"><Body /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
         </article>
         <article className={'panel p-hom ' + tint('ink')}>
