@@ -4,7 +4,7 @@ import { FAQ, GUARD, SECURITY, SPECIALITIES } from '../content/site.js'
 import { clamp, reduced, useScroll } from '../motion.js'
 import { Closing, Credit, Faq, FeatureTiles, Go, Tiles } from '../ui/Bits.jsx'
 import { Call, Close, Curo, Pay, Remind, Scan, Scribe } from '../ui/Demos.jsx'
-import Frames from '../ui/Frames.jsx'
+import { Body } from '../ui/Live.jsx'
 import Icon from '../ui/Icon.jsx'
 import Repertory from '../ui/Repertory.jsx'
 import { Dashboard, PhoneHome } from '../ui/Screens.jsx'
@@ -49,7 +49,7 @@ function Specialities() {
       <div className="spec-2">
         <article className={'panel p-phy ' + tint('ink')}>
           <div className="panel-h"><h3 className="h3">Physiotherapy: show them where it hurts.</h3><p>A 3D body to turn, chart on and teach with.</p><Go to="/for/physiotherapy">See physiotherapy</Go><Credit /></div>
-          <div className="phy-b"><Frames dir="body" count={36} w={410} h={855} mode="drag" alt="A 3D model of the muscles of the body" /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
+          <div className="phy-b"><Body /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
         </article>
         <article className={'panel p-hom ' + tint('ink')}>
           <div className="panel-h"><h3 className="h3">Homeopathy: weigh the case, rubric by rubric.</h3><Go to="/for/homeopathy">See homeopathy</Go></div>

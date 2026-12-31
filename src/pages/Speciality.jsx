@@ -1,5 +1,5 @@
 import { Closing, Credit, FeatureTiles, Tiles } from '../ui/Bits.jsx'
-import Frames from '../ui/Frames.jsx'
+import { Body, Squat } from '../ui/Live.jsx'
 import Icon from '../ui/Icon.jsx'
 import Repertory from '../ui/Repertory.jsx'
 import { Compare, Dose, Lab, PatientLink, Perio, Sessions, Weigh } from '../ui/Special.jsx'
@@ -50,10 +50,10 @@ export function Physio() {
     <>
       <section className={'phero ' + tone('ink')}><div className="wrap">
         <div className="phero-t"><h1 className="h1">Show them where it hurts.</h1><p className="lead">A 3D body on every patient’s page. Turn it, look beneath the surface, and mark the muscle, joint or nerve that needs work.</p><div className="cta"><a className="btn" href="/start">Get started</a></div></div>
-        <div className="phero-b"><Frames dir="body" count={36} w={410} h={855} mode="drag" eager alt="A 3D model of the muscles of the body" /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
+        <div className="phero-b"><Body eager /><span className="hint"><Icon n="drag" />Drag to turn</span></div>
         <Credit />
       </div></section>
-      <Side title="Over 180 exercises. Every one moves." text="Patients see how the movement is done and which muscles do the work. Pick from the library, set the sets and reps, and send the plan." cls={'panel p-squat ' + tint('ink')}><Frames dir="squat" count={24} still={12} w={399} h={799} mode="scroll" alt="A 3D body performing a squat as the page scrolls" /></Side>
+      <Side title="Over 180 exercises. Every one moves." text="Patients see how the movement is done and which muscles do the work. Pick from the library, set the sets and reps, and send the plan." cls={'panel p-squat ' + tint('ink')}><Squat /></Side>
       <div className={'wallband ' + tone('ink')}><div className="wrap"><h2 className="h3 mb-s">A few from the library</h2><Exercises items={EX} /></div>
       <section className="wrap kit"><h2 className="h2">They see the equipment too.</h2><p className="lead">Patients see how to hold it, where to stand and how it should move. When an exercise needs something, it says so.</p>
         <ul>{KIT.map(([s, t, w, h]) => <li key={s} style={{ flexGrow: w }}><img src={`/media/kit/${s}.webp`} width={w} height={h} alt="" loading="lazy" /><span>{t}</span></li>)}</ul>
